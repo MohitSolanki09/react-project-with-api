@@ -1,13 +1,49 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ----- Base / Canvas ----- */
+:root {
+  --blue-100: #d4ecf6;
+  --blue-700: #0f6e8c;
+  --ink: #13323f;
+  --muted: #6b8592;
+  --bg: #f2f6f9;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #ffffff;
+  font-family: "Manrope", sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+div {
+  font-family: "Manrope";
+}
+
+.canvas {
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  background: #fff0;
+  padding: 0 20px;
+}
+
+button {
+  cursor: pointer;
 }

@@ -1,0 +1,224 @@
+/* ----- 1) Top blue line (1440×36) ----- */
+.topline {
+    padding: 8px 40px;
+    background: #d2e8f3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.topline p {
+    text-align: center;
+    color: #083d58;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+
+}
+
+/* ----- 2) Header (1440×80) ----- */
+.header {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0px;
+}
+
+.header .header-inner {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ----- 3) Navbar wrapper (1200×60, space-between) ----- */
+.navwrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand img {
+    width: 181.15px;
+    max-height: 55px;
+}
+
+.nav_links {
+    display: flex;
+    gap: 44px;
+}
+
+.nav_links a {
+    text-decoration: none;
+    color: #4d4d4d;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.nav_links a:hover {
+    color: var(--blue-700);
+}
+
+.buy {
+    background: linear-gradient(81.46deg, #093e59 6.53%, #093e59 50%, #086493 93.47%);
+    padding: 12px 24px;
+    align-items: center;
+    border: none;
+    gap: 8px;
+    display: flex;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+.header span.btn-img {
+    display: flex;
+}
+
+.header span.btn-img img {
+    width: 24px;
+    height: 24px;
+}
+
+.header span.text {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 28px;
+    font-family: "Manrope";
+    word-spacing: 1px;
+}
+
+
+
+
+/* mobie-nav */
+/* ----- Base styles (reuse your existing header) ----- */
+.header {
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-toggle {
+    background: none;
+    border: none;
+    display: none;
+    cursor: pointer;
+}
+
+.menu-toggle img {
+    width: 32px;
+    height: 32px;
+}
+
+/* ----- Mobile Nav Overlay ----- */
+.mobile-nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 1000;
+    /* padding: 20px; */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; */
+    transition: right 0.4s ease;
+}
+
+.mobile-nav.active {
+    right: 0;
+}
+
+.mobile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 20px;
+}
+
+.mobile-logo {
+    height: 40px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.mobile-hours {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 0;
+    color: #093E59;
+    background-color: #D2E8F3;
+    text-transform: uppercase;
+    line-height: 20px;
+
+}
+
+.mobile-menu-main {
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.mobile-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.mobile-menu button {
+    /* background: none; */
+    background: #000;
+    border: none;
+    color: #4d4d4d;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: uppercase;
+    width: 100%;
+    text-align: left;
+}
+
+.mobile-menu li {
+    padding: 12px 20px;
+}
+
+.mobile-menu li a {
+    border: none;
+    color: #4D4D4D;
+    font-size: 18px;
+    font-weight: 500;
+    /* line-height: 20px; */
+    text-decoration: none;
+    text-transform: uppercase;
+    width: 100%;
+}
+
+.mobile-buy {
+    width: 100%;
+    justify-content: center;
+}
+
+/* mobile-nav over */
+
+.buy:hover {
+    background: linear-gradient(81.46deg, #0D1A21 6.53%, #053046 50%, #135070 93.47%);
+    box-shadow: 0px 0px 0px 4px #08649342;
+}
+
+
+

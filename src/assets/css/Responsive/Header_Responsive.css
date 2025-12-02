@@ -1,0 +1,756 @@
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1340px) {
+    .hero-inner {
+        background-size: auto;
+        background-position: center;
+    }
+
+    .footer-right img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .nav_links {
+        gap: 24px;
+    }
+
+    .section-lookout {
+        padding: 32px 20px 64px 20px;
+    }
+
+    .lookout-inner {
+        padding: 0;
+    }
+
+    .lookout-title img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .lookout-card {
+        gap: 20px;
+        padding: 20px;
+        grid-template-columns: 1fr;
+
+    }
+
+    .lookout-title--sticky {
+        max-width: 300px;
+        margin: 0 auto;
+        position: static;
+    }
+
+    .lookout-left {
+        gap: 20px;
+        order: 2
+    }
+
+    .lookout-text {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .lookout-stats {
+        gap: 26px;
+        padding: 0;
+    }
+
+    .lookout-stats .stat {
+        padding: 0;
+    }
+
+    .lookout-stats .stat h2 {
+        font-size: 32px;
+        line-height: 48px;
+    }
+
+    .lookout-stats .stat p {
+        font-size: 14px;
+        line-height: 26px;
+        margin: 0;
+    }
+
+    .lookout-right {
+        height: auto;
+        order: 1
+    }
+
+    .footer-card {
+        padding: 40px 70px 25px 70px
+    }
+
+    .t-section {
+        padding: 60px 40px 40px 40px;
+    }
+
+    .t-wrap {
+        padding: 60px 40px;
+    }
+
+    .t-row {
+        flex-wrap: wrap;
+    }
+
+    .t-h2 {
+        font-size: 38px;
+        line-height: 46px;
+    }
+
+    .t-photo img {
+        width: 100%;
+        height: auto;
+    }
+
+    .t-card {
+        padding: 40px 32px 28px 40px;
+    }
+
+    .t-quote {
+        font-size: 18px;
+        line-height: 30px;
+    }
+
+    section.faq {
+        padding: 80px 90px
+    }
+
+    .footer-right img {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 992px) {
+
+    .nav_links,
+    .header-inner .buy {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .footer-card {
+        padding: 50px 60px 30px 60px;
+        border-radius: 28px;
+    }
+
+    .footer-wrapper {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .footer-right img {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    .f-link,
+    .f-text {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .topline p {
+        font-size: 12px;
+        line-height: 18px;
+    }
+
+    .nav_links {
+        display: none;
+    }
+
+    .hours-card h2 {
+        font-size: 22px;
+        line-height: 32px;
+    }
+
+    .dates p,
+    strong {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .timing p {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .hours-card p {
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 22px;
+    }
+
+    .hc-list .icon img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .lookout-title--sticky {
+        position: static;
+    }
+
+    .hc-list .side-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .must-visit-mobile {
+        display: block;
+    }
+
+    .mv-track-m {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .set_1,
+    .set_2 {
+        display: flex;
+    }
+
+    .mv-logo-m img {
+        height: 63px;
+        width: 63px;
+    }
+
+    .must-visit {
+        display: none;
+    }
+
+    .t-section {
+        padding: 32px 20px 64px 20px;
+    }
+
+    .t-wrap {
+        padding: 32px 20px;
+    }
+
+    .t-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .t-card {
+        padding: 20px;
+        gap: 56px;
+    }
+
+    .t-quote {
+        font-size: 16px;
+        line-height: 22px;
+        text-align: unset;
+        font-weight: 500;
+    }
+
+    .quote-image img {
+        height: 60px;
+    }
+
+    .t-author {
+        font-size: 14px;
+        line-height: 28px;
+        padding: 0;
+
+    }
+
+    .t-title {
+        gap: 6px;
+    }
+
+    .t-h2 {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .linesx {
+        width: 100%;
+        opacity: 0.3;
+    }
+
+    section.faq {
+        padding: 32px 0px 64px 0;
+    }
+
+    .footer-card {
+        padding: 32px 20px;
+    }
+
+    .footer-inner {
+        width: 100%;
+    }
+
+    .footer-wrapper {
+        gap: 32px;
+    }
+
+    .footer-left {
+        gap: 28px;
+    }
+
+    .main-block {
+        gap: 20px;
+    }
+
+    .f-block span {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .f-link,
+    .f-text {
+        font-size: 20px;
+        line-height: 32px;
+    }
+
+    .f-social {
+        gap: 16px;
+    }
+
+    .footer-bottom {
+        padding-top: 32px;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 767px) {
+    section.offerings {
+        padding: 64px 0;
+    }
+
+    .offerings-head .eyebrow {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .offerings-head h2 {
+        font-size: 26px;
+        line-height: 34px;
+        margin-top: 6px;
+    }
+
+    .offerings-wrap {
+        gap: 24px;
+    }
+
+    .offerings-cards {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* Each card fills half width */
+    .off-card {
+        min-height: 440px;
+    }
+
+    .off-content {
+        padding: 20px;
+    }
+
+    .off-content h3 {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .off-content p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .lookout-left {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .topline {
+        padding: 8px 0;
+    }
+
+    .hero {
+        padding: 0px;
+    }
+
+    .hero .canvas {
+        padding: 0;
+    }
+
+    .hero-inner {
+        padding: 20px;
+        border-radius: 0;
+    }
+
+    .hero-inner-inner {
+        padding: 98px 0px 16px 0;
+    }
+
+    .hours-card {
+        padding: 12px;
+    }
+
+    /* updated */
+    .hours-card h2 {
+        font-size: 22px;
+        line-height: 40px;
+    }
+
+    .hours-card p {
+        font-size: 16px;
+        line-height: 24px;
+
+    }
+
+    .hc-sub {
+        max-width: 232px;
+        margin: 0 auto;
+    }
+
+    .hc-alert .timing {
+        max-height: 120px;
+    }
+
+    .hc-list .icon img {
+        width: 46px;
+        height: 46px;
+    }
+
+    .hc-alert .dates p,
+    .hc-alert .timing p {
+        font-size: 14px;
+    }
+
+    .off-sub-content {
+        gap: 6px;
+    }
+
+    .off-cta {
+        cursor: pointer;
+        background: #F2F2F2;
+        /* padding: 13.5px 16px; */
+        padding: 9px 11px;
+        border-radius: 50%;
+    }
+
+    .hc-list .info strong {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .hc-list .info span {
+        font-size: 14px;
+    }
+
+    .off-content p {
+        max-width: 218px;
+    }
+
+    .hc-list li {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .hc-list .side-arrow {
+        width: 24px;
+        height: 24px;
+    }
+
+    .section-lookout {
+        padding: 32px 0px 64px 0px;
+    }
+
+    .lookout-title {
+        padding: 0 0 32px 0;
+    }
+
+    .lookout-card {
+        border-radius: 20px;
+    }
+
+    .lookout-left {
+        gap: 20px;
+    }
+
+    .lookout-stats {
+        gap: 15px;
+    }
+
+    .lookout-right {
+        height: 308px;
+        order: 1;
+    }
+
+    .lookout-right img {
+        border-radius: 12px;
+    }
+
+    .lookout-stats .stat h2 {
+        font-size: 24px;
+        line-height: 34px;
+    }
+
+    .lookout-stats .stat p {
+        font-size: 14px;
+        line-height: 26px;
+        margin: 0;
+    }
+
+
+    .lookout-stats {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 26px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .lookout-stats .stat {
+        flex: 1 1 45%;
+        padding: 0;
+    }
+
+    .lookout-stats .stat h2 {
+        font-size: 32px;
+        line-height: 48px;
+        margin: 0;
+    }
+
+    .lookout-stats .stat p {
+        font-size: 14px;
+        line-height: 26px;
+        margin: 0;
+    }
+
+    .t-section {
+        padding: 32px 0px 64px 0px;
+    }
+
+    .t-card {
+        padding: 20px;
+        gap: 80px;
+    }
+
+    .t-wrap {
+        padding: 32px 20px 64px;
+        border-radius: 28px;
+        gap: 20px;
+    }
+
+    .t-eyebrow {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .t-h2 {
+        font-size: 26px;
+        line-height: 34px;
+    }
+
+    .t-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .t-photo img {
+        min-height: 280px;
+        max-width: 280px;
+    }
+
+    .t-quote {
+        max-width: 240px;
+    }
+
+    section.faq {
+        padding: 32px 0px 64px 0;
+    }
+
+    .title-sec {
+        gap: 6px;
+    }
+
+    .faq__inner {
+        gap: 20px;
+    }
+
+    .faq__eyebrow {
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 500;
+    }
+
+    .faq__inner .faq__title {
+        font-size: 26px;
+        line-height: 34px;
+        max-width: 257px;
+    }
+
+    .faq-row {
+        padding: 20px 0;
+    }
+
+    .faq-row summary {
+        font-size: 16px;
+        line-height: 24px;
+        padding: 0;
+    }
+
+    .faq-row .faq-item_content {
+        font-size: 16px;
+        line-height: 26px;
+        margin: 0;
+    }
+
+    details[open] .faq-item_content {
+        margin-top: 12px;
+        max-width: 276px;
+    }
+
+
+    .faq-item_summary::after {
+        content: "";
+        margin-left: auto;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+    }
+
+    .pill {
+        padding: 0;
+        font-size: 16px;
+        line-height: 24px;
+        text-align: center;
+    }
+
+    .footer {
+        padding: 6px;
+    }
+
+    .footer .canvas {
+        padding: 0;
+    }
+
+    .f-brand {
+        min-height: 64px;
+        max-width: 208px;
+    }
+
+    .f-brand img {
+        height: 100%;
+        width: 100%;
+    }
+
+    .footer-left {
+        gap: 0px;
+    }
+
+    .main-block {
+        margin: 80px 0 28px 0;
+    }
+
+    .f-block span {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .footer-right {
+        min-height: 308px;
+        max-width: 308px;
+    }
+
+    .footer-right img {
+        border-radius: 20px;
+        height: 100%;
+        width: 100%;
+    }
+
+    .f-block {
+        gap: 4px;
+    }
+
+    .f-block p,
+    .f-block a {
+        /* font-size: 14px; */
+        /* line-height: 24px; */
+        font-size: 20px;
+        line-height: 32px;
+        word-break: break-all;
+    }
+
+    .footer-bottom {
+        padding-top: 32px;
+        gap: 20px;
+        align-items: start;
+        text-align: start;
+        font-size: 14px;
+        line-height: 22px;
+    }
+}
+
+/* ====== TABLET VIEW (768px–1024px) ====== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    section.offerings {
+        padding: 64px 0;
+    }
+
+    .offerings-head .eyebrow {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .offerings-head h2 {
+        font-size: 26px;
+        line-height: 34px;
+        margin-top: 6px;
+    }
+
+    .offerings-wrap {
+        gap: 24px;
+    }
+
+    /* Grid: 2 cards per row */
+    .offerings-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    /* Each card fills half width */
+    .off-card {
+        min-height: 440px;
+        border-radius: 12px;
+        background-size: cover;
+        background-position: center;
+    }
+
+    .off-content {
+        padding: 20px;
+    }
+
+    .off-content h3 {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .off-content p {
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .off-cta {
+        padding: 12px 12px;
+    }
+}

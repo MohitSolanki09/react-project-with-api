@@ -1,0 +1,266 @@
+/* SECTION 1 */
+.audio_tour_hero {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    border-radius: 32px;
+    padding: 20px 0 160px 0;
+    margin: 0 auto;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.audio_tour_hero_image {
+    width: 100%;
+    min-height: 536px;
+    background-image: url("../../images/AudioTour/audiotour_hero.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 32px;
+    position: relative;
+}
+
+.audio_tour_hero_image p,
+h2 {
+    position: relative;
+    z-index: 2;
+    color: white;
+}
+
+.audio_tour_overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+    border-radius: 32px;
+}
+
+.audio_tour_hero .overlay-content {
+    position: absolute;
+    top: 256px;
+}
+
+.audio_tour_hero .overlay-content h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 44px;
+    color: #FFFFFF;
+    max-width: 600px;
+}
+
+.audio_tour_hero .overlay-content p {
+    margin-top: 10px;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+    max-width: 428px;
+    opacity: 0.7;
+}
+
+
+
+.audio_tour_hero .stats-box {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 31px 34px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    /* gap: 30px; */
+    border: 1px solid #DDDDDD;
+    position: absolute;
+    /* top: 446px; */
+    bottom: 70px;
+    left: 0;
+    right: 0;
+}
+
+
+.info-item-img {
+    min-height: 60px;
+    max-width: 60px;
+    display: block;
+    margin: 0 auto;
+}
+
+
+.info-item-img img {
+    width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+.stat-item p {
+    font-size: 16px;
+    line-height: 26px;
+    font-weight: 500;
+    color: rgba(74, 74, 74, 1);
+    max-width: 238px;
+    margin: 5px 0 auto;
+    text-align: center;
+}
+
+
+.divider {
+    width: 1.5px;
+    height: 82px;
+    background: #DDDDDD;
+}
+
+.audio-tour-stats .divider {
+    height: 116px;
+}
+
+
+/* SECTION 2 */
+.audio-grid {
+    padding: 40px 120px;
+}
+
+.audio-grid .canvas .audio-grid-inner {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 0 auto;
+}
+
+.audio-card {
+    background: #FFFFFF;
+    padding: 25px;
+    border-radius: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.left {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.play-btn {
+    width: 25px;
+    height: 30px;
+    padding: 59.50px;
+    border-radius: 12px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    background: #F0F0F0;
+}
+
+.play-btn.red {
+    background-color: #093E59 !important;
+}
+
+.text h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #222222;
+    line-height: 28px;
+    margin: 0;
+}
+
+.text p {
+    margin: 3px 0 15px;
+    color: #3C3C3C;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.stats {
+    display: flex;
+    gap: 18px;
+    font-size: 13px;
+    color: #004d78;
+    align-items: center;
+    padding: 12px 0;
+}
+
+.stats span:nth-child(1) {
+    background: #093E591A;
+    border-radius: 38px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 100%;
+}
+
+.stats span:nth-child(2) {
+    font-size: 13px;
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icons {
+    display: flex;
+    gap: 15px;
+    color: #777E90;
+    padding-bottom: 53px;
+    font-size: 19px;
+}
+
+.flag {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-size: cover;
+}
+
+/* SECTION 2 OVER */
+
+/* ===== AOS (Animate On Scroll) - Fade Up Animation ===== */
+/* All sections slide up from bottom to top - 0.5s duration */
+.aos-fade-up {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    will-change: opacity, transform;
+}
+
+.aos-fade-up.aos-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero/Banner sections - 1s duration */
+.aos-fade-up.aos-hero {
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+/* Stagger effect for audio cards */
+.audio-card[data-card-index="0"],
+.audio-card[data-card-index="3"],
+.audio-card[data-card-index="6"],
+.audio-card[data-card-index="9"] {
+    transition-delay: 0s;
+}
+
+.audio-card[data-card-index="1"],
+.audio-card[data-card-index="4"],
+.audio-card[data-card-index="7"] {
+    transition-delay: 0.1s;
+}
+
+.audio-card[data-card-index="2"],
+.audio-card[data-card-index="5"],
+.audio-card[data-card-index="8"] {
+    transition-delay: 0.2s;
+}
+
+/* Hero section will animate on page load with fade-up effect */
