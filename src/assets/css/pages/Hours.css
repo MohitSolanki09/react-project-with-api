@@ -134,6 +134,7 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    text-transform: capitalize;
     gap: 8px;
     font-family: 'Manrope';
     background: linear-gradient(81.46deg, #093E59 6.53%, #093E59 50%, #086493 93.47%);

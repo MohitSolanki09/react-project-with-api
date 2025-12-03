@@ -17,7 +17,10 @@ const PageSections = ({ sections, animateHero = false }) => {
 
         // Check if this is a hero/banner section
         const isHero = layout === 'hero' || layout === 'about_hero' || layout === 'event_hero' || layout === 'audio_tour_hero';
-        const aosClass = isHero ? 'aos-fade-up aos-hero' : 'aos-fade-up';
+        
+        // Exclude AOS from social slider section (FrameSliderSection) - it needs to be visible for Slick to initialize
+        const isSliderSection = layout === 'social';
+        const aosClass = isSliderSection ? '' : (isHero ? 'aos-fade-up aos-hero' : 'aos-fade-up');
 
         return (
             <div key={sectionId} className={`page-section ${aosClass}`} data-section-index={index}>

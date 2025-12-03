@@ -58,7 +58,8 @@
     .main-heading {
         font-size: 26px;
         line-height: 34px;
-        max-width: 100%;
+        width: 100%;
+        max-width: 330px;
     }
 
     .map-wrapper {

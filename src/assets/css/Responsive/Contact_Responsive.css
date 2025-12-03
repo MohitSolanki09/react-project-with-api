@@ -164,6 +164,8 @@
 
     .stat h3 {
         font-size: 30px;
+        text-align: start;
+
     }
 
     .event-image img {
@@ -369,6 +371,8 @@
 
     .event-content h2 {
         margin-bottom: 12px;
+        font-size: 26px;
+        line-height: 34px;
     }
 
     .event-text {
@@ -421,7 +425,7 @@
         width: 100%;
         position: relative;
         flex-wrap: wrap;
-        padding: 20px 10px;
+        padding: 20px;
         border-radius: 16px;
         margin-top: 12px;
     }
@@ -440,11 +444,13 @@
         font-size: 32px;
         line-height: 48px;
         margin: 0;
+        text-align: start;
     }
 
     .stat p {
         font-size: 14px;
         line-height: 26px;
+        text-align: start;
     }
 
     .stats-panel .stat:not(:first-child)::before {
@@ -455,6 +461,7 @@
     .enquiry_inner {
         background-image: url("../../images/Event/event_sec3_img_mobile.png");
         background-size: cover;
+        border-radius: 16px;
     }
 
     .enquiry-content {

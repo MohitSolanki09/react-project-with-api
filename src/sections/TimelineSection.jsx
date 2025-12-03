@@ -76,41 +76,194 @@ const TimelineSection = ({ fields, sectionId }) => {
         // Smooth interpolation values
         let currentDotY = 0;
         let targetDotY = 0;
-        let currentFillHeight = 0;
-        let targetFillHeight = 0;
 
-        const updateTimeline = () => {
-            const viewportCenter = window.innerHeight / 2;
+        // Scroll tracking variables
+        let sectionTop = 0;
+        let sectionBottom = 0;
+        let scrollStartPoint = 0; // When section is 200px from top
+        let scrollEndPoint = 0;
+        let timelineLineHeight = 0;
+        
+        // Dot bounds - positions of first and last static timeline dots
+        let firstDotY = 0; // Y position of first dot relative to timeline line
+        let lastDotY = 0;  // Y position of last dot relative to timeline line
+        
+        // Store all dot positions for slowdown effect
+        let dotPositions = []; // Array of Y positions of all dots relative to timeline line
 
+        const calculateScrollBounds = () => {
+            const rect = root.getBoundingClientRect();
+            const scrollY = window.scrollY || window.pageYOffset;
+            
+            // Get absolute positions
+            sectionTop = scrollY + rect.top;
+            sectionBottom = scrollY + rect.bottom;
+            
+            // Start tracking when section top reaches the middle of viewport (50% from top)
+            scrollStartPoint = sectionTop - (window.innerHeight / 2);
+            
+            // End tracking when section bottom reaches viewport bottom
+            // This ensures the dot completes when the timeline section is fully scrolled
+            scrollEndPoint = sectionBottom - window.innerHeight;
+            
+            // If scrollEndPoint is less than scrollStartPoint, adjust it
+            if (scrollEndPoint <= scrollStartPoint) {
+                scrollEndPoint = sectionBottom; // Fallback to section bottom
+            }
+            
+            // Get timeline line height
+            if (line) {
+                timelineLineHeight = line.offsetHeight;
+            }
+            
+            // Calculate first and last dot positions relative to timeline line
+            // Also store all dot positions for slowdown effect
+            if (line && dots.length > 0) {
+                const lineRect = line.getBoundingClientRect();
+                dotPositions = []; // Reset array
+                
+                // Calculate all dot positions
+                dots.forEach((dot) => {
+                    const dotRect = dot.getBoundingClientRect();
+                    const dotCenterY = dotRect.top + dotRect.height / 2;
+                    const relativeY = dotCenterY - lineRect.top;
+                    dotPositions.push(relativeY);
+                });
+                
+                // First dot position
+                firstDotY = dotPositions[0] || 0;
+                
+                // Last dot position
+                lastDotY = dotPositions[dotPositions.length - 1] || 0;
+            }
+            
+        };
+
+        const updateTimelineFromScroll = () => {
+            const scrollY = window.scrollY || window.pageYOffset;
+            
+            // Calculate the range between first and last dot
+            const dotRange = lastDotY - firstDotY;
+            
+            // Calculate scroll progress
+            if (scrollY < scrollStartPoint) {
+                // Before tracking starts - position at first dot
+                targetDotY = firstDotY - (progressDot ? progressDot.offsetHeight / 2 : 0);
+            } else if (scrollY > scrollEndPoint) {
+                // After tracking ends - position at last dot
+                targetDotY = lastDotY - (progressDot ? progressDot.offsetHeight / 2 : 0);
+            } else {
+                // During tracking - keep dot at center of viewport
+                // Calculate where the center of viewport intersects with the timeline line
+                if (line) {
+                    const lineRect = line.getBoundingClientRect();
+                    const viewportCenterY = window.innerHeight / 2;
+                    
+                    // Calculate the Y position relative to the timeline line where viewport center is
+                    const centerYRelativeToLine = viewportCenterY - lineRect.top;
+                    
+                    // Map scroll progress to determine fill height
+                    const scrollRange = scrollEndPoint - scrollStartPoint;
+                    const rawScrollProgress = (scrollY - scrollStartPoint) / scrollRange;
+                    const clampedRawProgress = Math.max(0, Math.min(1, rawScrollProgress));
+                    
+                    // Apply slowdown effect near timeline dots
+                    // This creates a pause/slowdown when approaching each milestone
+                    const slowdownDistance = 100; // Pixels around each dot to slow down (increased for better effect)
+                    const slowdownFactor = 0.4; // How much to slow down (0.4 = 60% slower, creates noticeable pause)
+                    
+                    let adjustedProgress = clampedRawProgress;
+                    
+                    // Check proximity to each dot based on current fill position (not dot position)
+                    // This ensures the slowdown happens as we approach each milestone
+                    // EXCLUDE first and last dots - only pause at middle milestones
+                    if (dotPositions.length > 2) { // Need at least 3 dots to have middle ones
+                        // Use the raw progress to estimate where we are on the timeline
+                        const estimatedFillY = firstDotY + (clampedRawProgress * dotRange);
+                        
+                        let closestDotDist = Infinity;
+                        let isNearDot = false;
+                        
+                        // Only check middle dots (exclude first index 0 and last index)
+                        for (let i = 1; i < dotPositions.length - 1; i++) {
+                            const dotY = dotPositions[i];
+                            const dist = Math.abs(estimatedFillY - dotY);
+                            if (dist < slowdownDistance) {
+                                isNearDot = true;
+                                closestDotDist = Math.min(closestDotDist, dist);
+                            }
+                        }
+                        
+                        // Apply slowdown when near a dot
+                        if (isNearDot) {
+                            // Calculate slowdown intensity (stronger when closer, max at dot center)
+                            const slowdownIntensity = 1 - (closestDotDist / slowdownDistance);
+                            const effectiveSlowdown = slowdownFactor * slowdownIntensity;
+                            
+                            // Create a smooth slowdown curve - stronger pause when very close
+                            const pauseStrength = Math.pow(slowdownIntensity, 1.5); // Exponential curve for smoother effect
+                            
+                            // Reduce progress change when near dot (creates pause effect)
+                            // This makes the visual progression slower through the milestone area
+                            adjustedProgress = clampedRawProgress * (1 - effectiveSlowdown * pauseStrength);
+                        }
+                    }
+                    
+                    // Ensure adjusted progress stays within bounds
+                    adjustedProgress = Math.max(0, Math.min(1, adjustedProgress));
+                    
+                    // Keep dot at viewport center, but clamp to first/last dot bounds
+                    const minCenterY = firstDotY;
+                    const maxCenterY = lastDotY;
+                    const clampedCenterY = Math.max(minCenterY, Math.min(centerYRelativeToLine, maxCenterY));
+                    
+                    // If viewport center is within timeline bounds, use it; otherwise use progress-based position
+                    let targetY;
+                    if (centerYRelativeToLine >= firstDotY && centerYRelativeToLine <= lastDotY) {
+                        // Viewport center is within bounds - keep dot at center
+                        targetY = centerYRelativeToLine;
+                    } else if (centerYRelativeToLine < firstDotY) {
+                        // Viewport center is above first dot - use first dot
+                        targetY = firstDotY;
+                    } else {
+                        // Viewport center is below last dot - use last dot
+                        targetY = lastDotY;
+                    }
+                    
+                    // Set target position (center the dot on the target Y)
+                    targetDotY = targetY - (progressDot ? progressDot.offsetHeight / 2 : 0);
+                    
+                    // Final clamp to ensure dot stays within first and last dot bounds
+                    const minDotY = firstDotY - (progressDot ? progressDot.offsetHeight / 2 : 0);
+                    const maxDotY = lastDotY - (progressDot ? progressDot.offsetHeight / 2 : 0);
+                    
+                    targetDotY = Math.max(minDotY, Math.min(targetDotY, maxDotY));
+                }
+            }
+        };
+
+        const updateActiveStates = () => {
+            if (!line || !progressDot) return;
+            
+            // Get current dot center position
+            const currentDotCenterY = currentDotY + (progressDot.offsetHeight / 2);
+            
+            // Find which static dot is closest to current progress dot position
             let closestIndex = 0;
             let minDist = Infinity;
-
+            
             dots.forEach((dot, i) => {
-                const rect = dot.getBoundingClientRect();
-                const centerY = rect.top + rect.height / 2;
-                const dist = Math.abs(centerY - viewportCenter);
+                const lineRect = line.getBoundingClientRect();
+                const dotRect = dot.getBoundingClientRect();
+                const dotCenterY = dotRect.top + dotRect.height / 2;
+                const relativeY = dotCenterY - lineRect.top;
+                const dist = Math.abs(relativeY - currentDotCenterY);
+                
                 if (dist < minDist) {
                     minDist = dist;
                     closestIndex = i;
                 }
             });
-
-            const currentDot = dots[closestIndex];
-            if (!currentDot || !line) return;
-
-            const lineRect = line.getBoundingClientRect();
-            const dotRect = currentDot.getBoundingClientRect();
-
-            const dotCenterY = dotRect.top + dotRect.height / 2;
-            const relativeY = dotCenterY - lineRect.top;
-
-            // Ensure relativeY is within bounds
-            const maxHeight = line.offsetHeight;
-            const clampedY = Math.max(0, Math.min(relativeY, maxHeight));
-
-            // Set target positions for smooth interpolation
-            targetDotY = clampedY - (progressDot ? progressDot.offsetHeight / 2 : 0);
-            targetFillHeight = clampedY;
 
             // Update active states
             dots.forEach((dot, i) => {
@@ -121,9 +274,8 @@ const TimelineSection = ({ fields, sectionId }) => {
 
             // Update active year
             items.forEach((item) => item.classList.remove("active-year"));
-            const activeItem = currentDot.closest(".timeline-item");
-            if (activeItem) {
-                activeItem.classList.add("active-year");
+            if (items[closestIndex]) {
+                items[closestIndex].classList.add("active-year");
             }
         };
 
@@ -131,66 +283,77 @@ const TimelineSection = ({ fields, sectionId }) => {
         const animate = () => {
             if (!isRunning) return;
             
-            // Smooth interpolation using easing (ease-out effect)
-            const easing = 0.15; // Lower value = smoother but slower
+            // Recalculate bounds (handles dynamic content and resize)
+            calculateScrollBounds();
+            
+            // Update target positions based on scroll
+            updateTimelineFromScroll();
+            
+            // Smooth interpolation using easing - make it more responsive during scroll
             const diffDot = targetDotY - currentDotY;
-            const diffFill = targetFillHeight - currentFillHeight;
+            
+            // Use higher easing for faster response, but still smooth
+            // If difference is large, use higher easing to catch up faster
+            const absDiff = Math.abs(diffDot);
+            let easing = 0.25; // Default easing
+            
+            if (absDiff > 50) {
+                easing = 0.4; // Faster when far behind
+            } else if (absDiff > 20) {
+                easing = 0.3; // Medium speed
+            }
             
             // Only update if difference is significant (prevents jitter)
-            if (Math.abs(diffDot) > 0.1) {
+            if (absDiff > 0.1) {
                 currentDotY += diffDot * easing;
             } else {
                 currentDotY = targetDotY;
             }
-            
-            if (Math.abs(diffFill) > 0.1) {
-                currentFillHeight += diffFill * easing;
-            } else {
-                currentFillHeight = targetFillHeight;
-            }
 
-            // Apply smooth positions
-            if (progressDot) {
+            // Apply smooth positions - update dot and fill together using exact same position
+            if (progressDot && progressFill && line) {
+                // Update dot position
+                progressDot.style.top = currentDotY + "px";
+                
+                // Calculate dot center position (use exact same calculation)
+                const dotCenterY = currentDotY + (progressDot.offsetHeight / 2);
+                
+                // Update fill to extend upward from dot center - use exact same dotCenterY value
+                // This ensures perfect synchronization
+                progressFill.style.bottom = (line.offsetHeight - dotCenterY) + "px";
+                progressFill.style.height = dotCenterY + "px";
+            } else if (progressDot) {
+                // Fallback if fill or line not available
                 progressDot.style.top = currentDotY + "px";
             }
-            if (progressFill) {
-                progressFill.style.height = currentFillHeight + "px";
-            }
 
-            // Update target positions based on scroll
-            updateTimeline();
+            // Update active states based on current position
+            updateActiveStates();
             
             rafId = requestAnimationFrame(animate);
         };
 
         // Handle resize
         const handleResize = () => {
-            // Recalculate on resize
-            updateTimeline();
+            // Recalculate bounds on resize
+            calculateScrollBounds();
         };
 
-        // Initial update and set initial positions
-        updateTimeline();
+        // Initialize bounds and positions
+        calculateScrollBounds();
+        updateTimelineFromScroll();
         
         // Initialize current positions to target positions to avoid jump
         if (progressDot && progressFill && line) {
-            const lineRect = line.getBoundingClientRect();
-            const firstDot = dots[0];
-            if (firstDot) {
-                const dotRect = firstDot.getBoundingClientRect();
-                const dotCenterY = dotRect.top + dotRect.height / 2;
-                const relativeY = dotCenterY - lineRect.top;
-                const clampedY = Math.max(0, Math.min(relativeY, line.offsetHeight));
-                
-                currentDotY = clampedY - progressDot.offsetHeight / 2;
-                currentFillHeight = clampedY;
-                targetDotY = currentDotY;
-                targetFillHeight = currentFillHeight;
-                
-                // Set initial positions
-                progressDot.style.top = currentDotY + "px";
-                progressFill.style.height = currentFillHeight + "px";
-            }
+            currentDotY = targetDotY;
+            
+            // Set initial positions
+            progressDot.style.top = currentDotY + "px";
+            
+            // Set fill to extend upward from dot (fill always follows dot position)
+            const dotCenterY = currentDotY + (progressDot.offsetHeight / 2);
+            progressFill.style.bottom = (line.offsetHeight - dotCenterY) + "px";
+            progressFill.style.height = dotCenterY + "px";
         }
         
         // Start animation loop (handles scroll updates smoothly)

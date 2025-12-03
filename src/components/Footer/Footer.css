@@ -1,7 +1,7 @@
 /* ===== FOOTER ===== */
-.footer {
+/* .footer {
     padding: 20px;
-}
+} */
 
 .footer-card {
     max-width: 1400px;
@@ -34,6 +34,7 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    margin: 16px 0 0 0;
 }
 
 

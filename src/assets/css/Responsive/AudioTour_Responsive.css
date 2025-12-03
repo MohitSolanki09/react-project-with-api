@@ -479,20 +479,9 @@
 
     }
 
-    #timeline-3 .timeline-dot {
-        left: -5px;
-    }
-
-    #timeline-2 .timeline-dot {
-        width: 16px;
-        height: 12px;
-        left: 5px;
-        top: 0;
-    }
-
     .social-header .tagline {
         font-size: 16px;
-        line-height: 22px;
+        line-height: 28px;
     }
 
     .social-btn {

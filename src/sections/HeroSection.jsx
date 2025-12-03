@@ -48,7 +48,6 @@ const HeroSection = ({ fields }) => {
     const sectionStyle = backgroundImage
         ? {
             backgroundImage: `url(${backgroundImage})`,
-            backgroundSize: 'cover',
             backgroundPosition: 'center',
             backgroundRepeat: 'no-repeat'
         }

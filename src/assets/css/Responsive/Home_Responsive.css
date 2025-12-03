@@ -406,7 +406,7 @@
     }
 
     .hero-inner-inner {
-        padding: 98px 0px 16px 0;
+        padding: 124px 0px 20px 0;
     }
 
     .hours-card {
@@ -422,7 +422,7 @@
     .hours-card p {
         font-size: 16px;
         line-height: 24px;
-
+        max-width: 230px;
     }
 
     .hc-sub {
@@ -432,11 +432,24 @@
 
     .hc-alert .timing {
         max-height: 120px;
+        padding: 12px 20px 12px 12px;
+    }
+
+    .hours-title {
+        padding-bottom: 4px;
+    }
+
+    .hc-list {
+        padding: 0px 0;
     }
 
     .hc-list .icon img {
         width: 46px;
         height: 46px;
+    }
+
+    .hours-card {
+        gap: 12px;
     }
 
     .hc-alert .dates p,
@@ -452,7 +465,7 @@
         cursor: pointer;
         background: #F2F2F2;
         /* padding: 13.5px 16px; */
-        padding: 9px 11px;
+        padding: 12.92px;
         border-radius: 50%;
     }
 
@@ -467,6 +480,17 @@
 
     .off-content p {
         max-width: 218px;
+    }
+
+
+    .btn-svg {
+        height: 16.15px;
+        width: 16.15px;
+    }
+
+    .btn-svg svg {
+        height: 16.15px;
+        width: 16.15px;
     }
 
     .hc-list li {
@@ -556,7 +580,7 @@
     }
 
     .t-wrap {
-        padding: 32px 20px 64px;
+        padding: 32px 20px 34px;
         border-radius: 28px;
         gap: 20px;
     }
@@ -577,11 +601,17 @@
         gap: 10px;
     }
 
-    .t-photo img {
+    .t-photo {
         height: 280px;
         width: 280px;
+    }
+
+    .t-photo img {
+        height: 100%;
+        width: 100%;
         border-radius: 16px;
     }
+
 
     .t-quote {
         max-width: 240px;
@@ -671,7 +701,7 @@
     }
 
     .main-block {
-        margin: 80px 0 28px 0;
+        margin: 56px 0 28px 0;
     }
 
     .f-block span {
@@ -680,8 +710,8 @@
     }
 
     .footer-right {
-        min-height: 308px;
-        max-width: 308px;
+        /* min-height: 308px;
+        max-width: 308px; */
     }
 
     .footer-right img {
@@ -694,6 +724,10 @@
         gap: 4px;
     }
 
+    .footer-left .main-block {
+        margin: 56px 0 28px 0;
+    }
+
     .f-block p,
     .f-block a {
         /* font-size: 14px; */
@@ -701,6 +735,7 @@
         font-size: 20px;
         line-height: 32px;
         word-break: break-all;
+        font-weight: 600;
     }
 
     .footer-bottom {

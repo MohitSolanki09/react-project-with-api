@@ -39,10 +39,12 @@ const OfferingsSection = ({ fields }) => {
                                 const cardLink = cardLinks[index] || '#';
 
                                 return (
-                                    <div
+                                    <Link
+                                        to={cardLink}
                                         className={`off-card img${index + 1}`}
                                         key={`${card.title || "card"}-${index}`}
                                         style={backgroundStyle}
+                                        aria-label="Open"
                                     >
                                         <div className="off-overlay">
                                             <div className="off-content">
@@ -51,7 +53,7 @@ const OfferingsSection = ({ fields }) => {
                                                     {sanitize(card.description) && <p>{card.description}</p>}
                                                 </div>
 
-                                                <Link to={cardLink} className="off-cta" aria-label="Open">
+                                                <div className="off-cta">
                                                     {/* <img src={caretRightBlack} alt="Open icon" /> */}
                                                     <div className="btn-svg">
                                                         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -65,10 +67,10 @@ const OfferingsSection = ({ fields }) => {
                                                             </defs>
                                                         </svg>
                                                     </div>
-                                                </Link>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </Link>
                                 );
                             })}
                         </div>

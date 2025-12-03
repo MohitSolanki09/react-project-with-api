@@ -289,17 +289,48 @@ const MustVisitSection = ({ fields, sectionId }) => {
                         arrows: false,
                         dots: false,
                         pauseOnHover: false,
+                        pauseOnFocus: false,
+                        pauseOnDotsHover: false,
                         variableWidth: true,
                         centerMode: false,
                         swipe: false,
                         touchMove: false,
                         adaptiveHeight: false,
+                        focusOnSelect: false, // Prevent focus from pausing
+                    });
+
+                    // Prevent clicks from pausing the slider
+                    $element.on('click', '.mv-logo', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        // Force autoplay to continue
+                        if ($element.hasClass("slick-initialized")) {
+                            try {
+                                $element.slick("slickPlay");
+                            } catch {}
+                        }
+                    });
+
+                    // Ensure autoplay continues after any event
+                    $element.on('afterChange', function() {
+                        try {
+                            $element.slick("slickPlay");
+                        } catch {}
+                    });
+
+                    // Prevent any pause events
+                    $element.on('mouseenter mouseleave click mousedown', function() {
+                        try {
+                            $element.slick("slickPlay");
+                        } catch {}
                     });
 
                     positionTimer = setTimeout(() => {
                         if ($element.hasClass("slick-initialized")) {
                             try {
                                 $element.slick("setPosition");
+                                // Ensure autoplay starts
+                                $element.slick("slickPlay");
                             } catch { }
                         }
                     }, 300);
@@ -317,6 +348,10 @@ const MustVisitSection = ({ fields, sectionId }) => {
                 const $element = window.$(sliderRef.current);
                 if ($element.hasClass("slick-initialized")) {
                     try {
+                        // Remove all event listeners
+                        $element.off('click', '.mv-logo');
+                        $element.off('afterChange');
+                        $element.off('mouseenter mouseleave click mousedown');
                         $element.slick("unslick");
                     } catch { }
                 }
@@ -344,7 +379,20 @@ const MustVisitSection = ({ fields, sectionId }) => {
                     {repeatedImages.length > 0 && (
                         <div className="mv-logos" ref={sliderRef} data-section-id={sectionId}>
                             {repeatedImages.map((img, index) => (
-                                <div className="mv-logo" key={`mv-${index}`}>
+                                <div 
+                                    className="mv-logo" 
+                                    key={`mv-${index}`}
+                                    onClick={(e) => {
+                                        // Prevent clicks from pausing the slider
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                    }}
+                                    onMouseDown={(e) => {
+                                        // Prevent mouse down from pausing
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                    }}
+                                >
                                     <img src={img} alt={`View ${index + 1}`} />
                                 </div>
                             ))}

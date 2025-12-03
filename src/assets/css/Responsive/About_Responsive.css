@@ -2,6 +2,40 @@
 
 @media (max-width: 1200px) {
 
+    /* === section 5 === */
+    .social-header h2 {
+        font-size: 44px;
+        line-height: 52px;
+    }
+
+    .social-header .tagline {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .slider-container {
+        margin-top: 60px;
+        max-width: 900px;
+    }
+
+    .slider-track .slide {
+        width: 191px;
+        height: 284px;
+    }
+
+    .slider-track .slide.is-center {
+        width: 223px;
+        height: 355px;
+    }
+
+    .fade {
+        width: 100px;
+    }
+
+    .flag {
+        width: 36px;
+    }
+
     /* === section 1 === */
     .overlay-content {
         left: 50px;
@@ -58,19 +92,19 @@
         line-height: 26px;
     }
 
-    .carousel-wrapper {
+    .slider-container {
         margin-top: 60px;
         max-width: 900px;
     }
 
-    .carousel-track .item {
-        width: 200px;
-        height: 300px;
+    .slider-track .slide {
+        width: 191px;
+        height: 284px;
     }
 
-    .carousel-track .item.center {
-        max-width: 240px;
-        min-height: 340px;
+    .slider-track .slide.is-center {
+        width: 223px;
+        height: 355px;
     }
 
     .fade {
@@ -151,6 +185,28 @@
     .timeline-item {
         gap: 30px;
         align-items: flex-start;
+        width: 100%;
+        /* Ensure full width */
+    }
+
+    .timeline-year {
+        min-width: 60px;
+        /* Fixed width for year column */
+        flex-shrink: 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .timeline-dot {
+        flex-shrink: 0;
+        /* Prevent dot from shrinking */
+    }
+
+    .timeline-content {
+        flex: 1;
+        /* Take remaining space */
+        min-width: 0;
+        /* Allow content to shrink */
     }
 
     .timeline-content h3 {
@@ -160,11 +216,6 @@
     .timeline-content p {
         font-size: 16px;
         line-height: 28px;
-    }
-
-    .timeline-year {
-        left: -50px;
-        font-size: 16px;
     }
 
     /* === section 3 === */
@@ -209,24 +260,19 @@
         padding: 10px 20px;
     }
 
-    .carousel-wrapper {
+    .slider-container {
         margin-top: 50px;
         max-width: 700px;
     }
 
-    .carousel-track {
-        gap: 20px;
-    }
-
-    .carousel-track .item {
+    .slider-track .slide {
         width: 180px;
         height: 260px;
-        transform: scale(0.82);
     }
 
-    .carousel-track .item.center {
-        max-width: 220px;
-        min-height: 310px;
+    .slider-track .slide.is-center {
+        width: 200px;
+        height: 300px;
     }
 
     .fade {
@@ -411,11 +457,33 @@
         margin-bottom: 50px;
     } */
 
+    .timeline-item {
+        width: 100%;
+        /* Ensure full width */
+        align-items: flex-start;
+        /* Align to top */
+    }
+
     .timeline-year {
         position: relative;
         left: 0;
         margin-bottom: 10px;
         text-align: left;
+        min-width: 50px;
+        /* Fixed width for year column */
+        flex-shrink: 0;
+    }
+
+    .timeline-dot {
+        flex-shrink: 0;
+        /* Prevent dot from shrinking */
+    }
+
+    .timeline-content {
+        flex: 1;
+        /* Take remaining space */
+        min-width: 0;
+        /* Allow content to shrink */
     }
 
     .timeline-content img {
@@ -432,13 +500,31 @@
     .timeline-dot {
         width: 12px;
         height: 12px;
-        left: 1px;
+        left: -11px;
+        -webkit-transform: translate(-50%, 0);
+        transform: translate(-50%, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
     }
 
     .progress-dot {
         height: 12px;
         width: 12px;
+        -webkit-transform: translateX(-50%);
+        transform: translateX(-50%);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
     }
+
+    .progress-fill {
+        -webkit-transform: translateX(-50%);
+        transform: translateX(-50%);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    /* Fix for first and last dots on tablets */
+
 
     /* === section 3 === */
     .interest-section {
@@ -482,20 +568,20 @@
         margin-top: 22px;
     }
 
-    .carousel-wrapper {
+    .slider-container {
         margin-top: 40px;
         max-width: 100%;
         padding: 0 20px;
     }
 
-    .carousel-track .item {
+    .slider-track .slide {
         width: 150px;
         height: 220px;
     }
 
-    .carousel-track .item.center {
-        max-width: 180px;
-        min-height: 250px;
+    .slider-track .slide.is-center {
+        width: 180px;
+        height: 250px;
     }
 
     .fade {
@@ -601,6 +687,14 @@
     .f-legal {
         text-align: left;
     }
+
+}
+
+@media (max-width: 767px) {
+    .timeline-dot {
+        left: -5px;
+        margin-top: 5px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -628,7 +722,7 @@
         display: none;
     }
 
-    .slider-container {
+    .slider-wrapper {
         padding: 50px 0 0;
     }
 
@@ -637,17 +731,55 @@
         object-fit: fill;
     }
 
-    .slide.is-center img {
-        transform: scale(1);
-        height: 206px;
+
+
+    /* === section 5 === */
+    .social {
+        padding: 64px 0;
     }
 
-    .slider-track {
-        min-height: 400px;
+    .social-header h2 {
+        font-size: 26px;
+        line-height: 34px;
+        margin-bottom: 7px;
+        max-width: 270px;
+        display: block;
+        margin: 0 auto;
     }
 
-    .slide {
-        height: 165px;
+    .social-header .tagline {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .social-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+        line-height: 20px;
+    }
+
+    .slider-container {
+        margin-top: 50px;
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    .slider-track .slide {
+        width: 130px;
+        height: 200px;
+    }
+
+    .slider-track .slide.is-center {
+        width: 160px;
+        height: 220px;
+    }
+
+    .fade {
+        width: 40px;
+    }
+
+    .flag {
+        width: 26px;
     }
 
     .social {
@@ -746,7 +878,7 @@
     }
 
     .header {
-        padding: 19px 0px;
+        padding: 5px 0px;
     }
 
     /* === section 1 === */
@@ -849,6 +981,8 @@
 
     .timeline-progress {
         left: -5px;
+        overflow: visible;
+        /* Ensure dots are not clipped on iPhone */
     }
 
     .timeline-progress::before,
@@ -856,8 +990,51 @@
         width: 1px;
     }
 
+    /* Fix for first and last dots on small screens */
+    /* #timeline-1 .timeline-dot,
+    .timeline-item:first-child .timeline-dot {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        position: relative;
+        z-index: 15;
+    } */
+
+    /* .timeline-item:last-child .timeline-dot {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        position: relative;
+        z-index: 15;
+    } */
+
     .timeline-item {
-        gap: 15px;
+        /* gap: 15px; */
+        gap: 10px;
+        width: 100%;
+        /* Ensure full width */
+        align-items: flex-start;
+        /* Align to top */
+    }
+
+    .timeline-year {
+        min-width: 45px;
+        /* Fixed width for year column on small screens */
+        flex-shrink: 0;
+    }
+
+    .timeline-dot {
+        flex-shrink: 0;
+        /* Prevent dot from shrinking */
+    }
+
+    .timeline-content {
+        flex: 1;
+        /* Take remaining space */
+        min-width: 0;
+        /* Allow content to shrink */
     }
 
     .timeline-inner {
@@ -911,7 +1088,25 @@
         width: 12px;
         box-shadow: none;
         border: 4px solid rgba(7, 125, 185, 1);
+        -webkit-transform: translateX(-50%);
+        transform: translateX(-50%);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
     }
+
+    .progress-fill {
+        -webkit-transform: translateX(-50%);
+        transform: translateX(-50%);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    /* .timeline-dot {
+        -webkit-transform: translate(-50%, 0);
+        transform: translate(-50%, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    } */
 
     /* === section 3 === */
     .interest-section {
@@ -942,9 +1137,11 @@
     }
 
     .caption {
-        font-size: 13px;
+        font-size: 16px;
         left: 12px;
         bottom: 10px;
+        line-height: 24px;
+        font-weight: 700;
     }
 
     /* === section 4 === */
@@ -1082,17 +1279,6 @@
 
     }
 
-    #timeline-3 .timeline-dot {
-        left: -5px;
-    }
-
-    #timeline-2 .timeline-dot {
-        width: 16px;
-        height: 12px;
-        left: 5px;
-        top: 0;
-    }
-
     .social-header .tagline {
         font-size: 16px;
         line-height: 22px;
@@ -1104,20 +1290,20 @@
         line-height: 20px;
     }
 
-    .carousel-wrapper {
+    .slider-container {
         margin-top: 50px;
         max-width: 100%;
         padding: 0 20px;
     }
 
-    .carousel-track .item {
+    .slider-track .slide {
         width: 130px;
         height: 200px;
     }
 
-    .carousel-track .item.center {
-        max-width: 160px;
-        min-height: 220px;
+    .slider-track .slide.is-center {
+        width: 160px;
+        height: 220px;
     }
 
     .fade {
@@ -1153,7 +1339,7 @@
     }
 
     .footer-left {
-        gap: 28px;
+        gap: 0;
         align-items: flex-start;
     }
 
@@ -1252,8 +1438,30 @@
 
     .timeline-item {
         display: flex;
-        gap: 30px;
+        gap: 10px;
         margin-bottom: 0;
+        width: 100%;
+        /* Ensure full width */
+        align-items: flex-start;
+        /* Align to top */
+    }
+
+    .timeline-year {
+        min-width: 46px;
+        /* Fixed width for year column */
+        flex-shrink: 0;
+    }
+
+    .timeline-dot {
+        flex-shrink: 0;
+        /* Prevent dot from shrinking */
+    }
+
+    .timeline-content {
+        flex: 1;
+        /* Take remaining space */
+        min-width: 0;
+        /* Allow content to shrink */
     }
 
     .timeline-inner {
@@ -1294,6 +1502,8 @@
     /* Timeline Line + Dot */
     .timeline-progress {
         left: -5px;
+        overflow: visible;
+        /* Ensure dots are not clipped on iPhone */
     }
 
     .timeline-progress::before,
@@ -1312,5 +1522,54 @@
         width: 12px;
         border: 4px solid rgba(7, 125, 185, 1);
         box-shadow: none;
+    }
+
+    /* iPhone-specific fixes for first and last dots */
+    /* #timeline-1 .timeline-dot,
+    .timeline-item:first-child .timeline-dot {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        position: relative;
+        z-index: 15;
+        margin-top: 2px; /* Small adjustment for visibility */
+    /* } */
+
+
+    /* iPhone-specific fixes for Safari positioning issues */
+    .progress-dot,
+    .progress-fill {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        -webkit-perspective: 1000;
+        perspective: 1000;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .timeline-dot {
+        -webkit-transform: translate3d(-50%, 0, 0);
+        transform: translate3d(-50%, 0, 0);
+        left: 9px;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ensure proper rendering on iOS Safari */
+    .timeline-progress {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    /* Force hardware acceleration on timeline elements */
+    .timeline-item {
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
     }
 }
