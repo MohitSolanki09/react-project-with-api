@@ -16,6 +16,8 @@ import VisitSection from "./VisitSection";
 import InfoSection from "./InfoSection";
 import AudioTourHeroSection from "./AudioTourHeroSection";
 import AudioGridSection from "./AudioGridSection";
+import SimpleBannerSection from "./SimpleBannerSection";
+import TwoColumnFaqSection from "./TwoColumnFaqSection";
 
 const layoutRegistry = {
     hero: HeroSection,
@@ -36,6 +38,8 @@ const layoutRegistry = {
     info_section: InfoSection,
     audio_tour_hero: AudioTourHeroSection,
     audio_grid: AudioGridSection,
+    simple_banner: SimpleBannerSection,
+    two_column_faq: TwoColumnFaqSection,
 };
 
 export default layoutRegistry;

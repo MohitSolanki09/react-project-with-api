@@ -15,6 +15,7 @@ import Event from './pages/Event';
 import Contact from './pages/Contact';
 import Hours from './pages/Hours';
 import Blog_Detail from './pages/Blog_Detail';
+import KnowBeforeYouGo from './pages/KnowBeforeYouGo';
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="/event" element={<Event />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/hours" element={<Hours />} />
+          <Route path="/know-before-you-go" element={<KnowBeforeYouGo />} />
         </Routes>
       </PageTransition>
       <Footer />

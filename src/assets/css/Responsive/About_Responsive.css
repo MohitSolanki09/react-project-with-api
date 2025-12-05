@@ -15,7 +15,14 @@
 
     .slider-container {
         margin-top: 60px;
-        max-width: 900px;
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .slider_main-wrapper {
+        width: 100%;
+        max-width: 100%;
     }
 
     .slider-track .slide {
@@ -94,7 +101,7 @@
 
     .slider-container {
         margin-top: 60px;
-        max-width: 900px;
+        max-width: 100%;
     }
 
     .slider-track .slide {
@@ -727,8 +734,9 @@
     }
 
     .mobile-frame img {
-        height: 400px;
+        height: 254px;
         object-fit: fill;
+        width: 147px;
     }
 
 

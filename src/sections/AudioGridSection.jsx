@@ -1,19 +1,198 @@
-import React from "react";
+
+import React, { useState, useRef, useEffect, useCallback } from "react";
 
 const sanitize = (value) => (typeof value === "string" ? value.trim() : "");
 
+// Helper function to format time in MM:SS format
+const formatTime = (seconds) => {
+    if (!isFinite(seconds) || isNaN(seconds)) return "00:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+};
+
 const AudioGridSection = ({ fields }) => {
-    if (!fields) return null;
+    // All hooks must be called at the top level, before any early returns
+    // State for audio playback
+    const [playingIndex, setPlayingIndex] = useState(null);
+    const [currentTimes, setCurrentTimes] = useState({});
+    const [durations, setDurations] = useState({});
+    const [progress, setProgress] = useState({});
+    const audioRefs = useRef({});
 
-    const cards = Array.isArray(fields.cards) ? fields.cards : [];
-
-    if (!cards.length) return null;
+    // Get cards array (handle null/undefined safely)
+    const cards = fields && Array.isArray(fields.cards) ? fields.cards : [];
 
     // Get flag image URL from API response
     const getFlagUrl = (flag) => {
         if (!flag) return null;
-        return flag.url || flag.sizes?.['2048x2048'] || flag.sizes?.large || flag.sizes?.['1536x1536'] || null;
+        
+        // Try multiple possible URL locations
+        const url = 
+            flag.url ||
+            flag.sizes?.["2048x2048"] ||
+            flag.sizes?.large ||
+            flag.sizes?.["1536x1536"] ||
+            flag.sizes?.medium_large ||
+            flag.sizes?.medium ||
+            null;
+        
+        return url;
     };
+
+    // Handle play/pause
+    const handlePlayPause = (index, audioUrl) => {
+        if (!audioUrl) return;
+
+        const audio = audioRefs.current[index];
+        if (!audio) return;
+
+        if (playingIndex === index) {
+            // Pause current audio
+            audio.pause();
+            setPlayingIndex(null);
+        } else {
+            // Stop any currently playing audio
+            if (playingIndex !== null) {
+                const prevAudio = audioRefs.current[playingIndex];
+                if (prevAudio) {
+                    prevAudio.pause();
+                    // Don't reset currentTime - allow user to resume from where they left off
+                }
+            }
+
+            // Play new audio
+            audio.play().catch((error) => {
+                console.error("Error playing audio:", error);
+                setPlayingIndex(null);
+            });
+            setPlayingIndex(index);
+        }
+    };
+
+    // Update progress and time
+    useEffect(() => {
+        const updateProgress = () => {
+            const newCurrentTimes = {};
+            const newProgress = {};
+
+            Object.keys(audioRefs.current).forEach((key) => {
+                const audio = audioRefs.current[key];
+                if (audio) {
+                    const index = parseInt(key);
+                    newCurrentTimes[index] = audio.currentTime;
+                    
+                    if (audio.duration && isFinite(audio.duration)) {
+                        newProgress[index] = (audio.currentTime / audio.duration) * 100;
+                    }
+                }
+            });
+
+            setCurrentTimes(newCurrentTimes);
+            setProgress(newProgress);
+        };
+
+        const interval = setInterval(updateProgress, 100);
+        return () => clearInterval(interval);
+    }, [playingIndex]);
+
+    // Get audio file URL from API response (moved before useCallback)
+    const getAudioUrl = (audioFile) => {
+        if (!audioFile) return null;
+        return audioFile.url || null;
+    };
+
+    // Handle audio loaded metadata
+    const handleLoadedMetadata = useCallback((index, audio) => {
+        if (audio.duration && isFinite(audio.duration)) {
+            setDurations((prev) => ({
+                ...prev,
+                [index]: audio.duration,
+            }));
+        }
+    }, []);
+
+    // Handle audio end
+    const handleEnded = useCallback((index) => {
+        setPlayingIndex(null);
+        setCurrentTimes((prev) => ({
+            ...prev,
+            [index]: 0,
+        }));
+        setProgress((prev) => ({
+            ...prev,
+            [index]: 0,
+        }));
+    }, []);
+
+    // Initialize audio elements when cards change
+    useEffect(() => {
+        if (!cards.length) return;
+
+        // Clean up existing audio elements
+        Object.values(audioRefs.current).forEach((audio) => {
+            if (audio) {
+                audio.pause();
+                audio.removeEventListener("loadedmetadata", () => {});
+                audio.removeEventListener("ended", () => {});
+                audio.src = "";
+                audio.load();
+            }
+        });
+        audioRefs.current = {};
+
+        // Initialize new audio elements
+        cards.forEach((card, index) => {
+            const audioUrl = getAudioUrl(card.audio_file);
+            if (audioUrl) {
+                const audio = new Audio(audioUrl);
+                audio.addEventListener("loadedmetadata", () =>
+                    handleLoadedMetadata(index, audio)
+                );
+                audio.addEventListener("ended", () => handleEnded(index));
+                audioRefs.current[index] = audio;
+            }
+        });
+
+        // Cleanup on unmount
+        return () => {
+            Object.values(audioRefs.current).forEach((audio) => {
+                if (audio) {
+                    audio.pause();
+                    audio.removeEventListener("loadedmetadata", () => {});
+                    audio.removeEventListener("ended", () => {});
+                    audio.src = "";
+                    audio.load();
+                }
+            });
+        };
+    }, [cards, handleLoadedMetadata, handleEnded]);
+
+    // Handle progress bar click
+    const handleProgressClick = (index, e) => {
+        const audio = audioRefs.current[index];
+        if (!audio || !audio.duration) return;
+
+        const progressTrack = e.currentTarget;
+        const rect = progressTrack.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const percentage = clickX / rect.width;
+        const newTime = percentage * audio.duration;
+
+        audio.currentTime = newTime;
+        setCurrentTimes((prev) => ({
+            ...prev,
+            [index]: newTime,
+        }));
+        setProgress((prev) => ({
+            ...prev,
+            [index]: percentage * 100,
+        }));
+    };
+
+    // Early returns after all hooks
+    if (!fields) return null;
+    if (!cards.length) return null;
 
     return (
         <section className="audio-grid aos-fade-up">
@@ -22,75 +201,125 @@ const AudioGridSection = ({ fields }) => {
                     {cards.map((card, index) => {
                         const title = sanitize(card.title);
                         const subtitle = sanitize(card.subtitle);
-                        const playedCount = sanitize(card.played_count);
-                        const source = sanitize(card.source);
                         const flagUrl = getFlagUrl(card.flag);
+                        const audioUrl = getAudioUrl(card.audio_file);
+                        const isPlaying = playingIndex === index;
+                        const currentTime = currentTimes[index] || 0;
+                        const duration = durations[index] || 0;
+                        const progressPercent = progress[index] || 0;
 
                         if (!title && !subtitle) return null;
 
                         return (
-                            <div className="audio-card aos-fade-up" key={index} data-card-index={index}>
-                                {/* Left Section */}
+                            <div
+                                className="audio-card aos-fade-up"
+                                key={index}
+                                data-card-index={index}
+                            >
                                 <div className="left">
-                                    <div className={`play-btn ${index === 0 ? "red" : ""}`}>
-                                        <i className="fa-solid fa-play"></i>
+                                    {/* FLAG IMAGE BLOCK (inside play-btn as in your HTML) */}
+                                    <div
+                                        className={`play-btn ${index === 0 ? "first" : ""} ${isPlaying ? "playing" : ""}`}
+                                        onClick={() => handlePlayPause(index, audioUrl)}
+                                        style={{ cursor: audioUrl ? "pointer" : "default" }}
+                                        role="button"
+                                        tabIndex={audioUrl ? 0 : -1}
+                                        onKeyDown={(e) => {
+                                            if (audioUrl && (e.key === "Enter" || e.key === " ")) {
+                                                e.preventDefault();
+                                                handlePlayPause(index, audioUrl);
+                                            }
+                                        }}
+                                    >
+                                        {flagUrl ? (
+                                            <img
+                                                src={flagUrl}
+                                                alt={card.flag?.alt || title || "Audio Tour Flag"}
+                                                style={{
+                                                    width: "100%",
+                                                    height: "100%",
+                                                    objectFit: "cover",
+                                                    display: "block"
+                                                }}
+                                                onError={(e) => {
+                                                    console.error("Flag image failed to load:", flagUrl);
+                                                    e.target.style.display = "none";
+                                                }}
+                                            />
+                                        ) : (
+                                            <i className={`fa-solid ${isPlaying ? "fa-pause" : "fa-play"}`} />
+                                        )}
                                     </div>
 
                                     <div className="text">
-                                        {title && <h3>{title}</h3>}
-                                        {subtitle && <p>{subtitle}</p>}
-
-                                        {(playedCount || source) && (
-                                            <div className="stats">
-                                                {playedCount && (
-                                                    <span className="played">
-                                                        <i className="fa-solid fa-play"></i> {playedCount}
-                                                    </span>
-                                                )}
-                                                {source && (
-                                                    <span className="sound">
-                                                        <i className="fa-brands fa-soundcloud"></i> {source}
-                                                    </span>
-                                                )}
+                                        {/* title + subtitle + share icon */}
+                                        <div className="card-head">
+                                            <div className="card-text">
+                                                {title && <h3>{title}</h3>}
+                                                {subtitle && <p>{subtitle}</p>}
                                             </div>
-                                        )}
-                                    </div>
-                                </div>
 
-                                {/* Right Section */}
-                                <div className="right">
-                                    <div className="icons">
-                                        {/* Heart Icon */}
-                                        <svg width="22" height="19" viewBox="0 0 22 19" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M9.07239 17.0448C6.28073 14.9572 0.75 10.1847 0.75 5.8899C0.75 3.05121 2.83315 0.75 5.6975 0.75C7.18175 0.75 8.666 1.24475 10.645 3.22375C12.624 1.24475 14.1083 0.75 15.5925 0.75C18.4568 0.75 20.54 3.05121 20.54 5.8899C20.54 10.1847 15.0093 14.9572 12.2176 17.0448C11.2782 17.7472 10.0118 17.7472 9.07239 17.0448Z"
-                                                stroke="#777E91" strokeWidth="1.5"
-                                                strokeLinecap="round" strokeLinejoin="round"
-                                            />
-                                        </svg>
-
-                                        {/* Share Icon */}
-                                        <svg width="22" height="19" viewBox="0 0 22 19" fill="none"
-                                            xmlns="http://www.w3.org/2000/svg">
-                                            <path
-                                                d="M8.04166 1.75H7C4.05372 1.75 2.58058 1.75 1.66529 2.62868C0.75 3.50736 0.75 4.92157 0.75 7.75V11.75C0.75 14.5784 0.75 15.9926 1.66529 16.8713C2.58058 17.75 4.05372 17.75 7 17.75H11.2066C14.1529 17.75 15.626 17.75 16.5413 16.8713C17.1343 16.302 17.3431 15.5079 17.4166 14.25"
-                                                stroke="#777E91" strokeWidth="1.5"
-                                                strokeLinecap="round" strokeLinejoin="round"
-                                            />
-                                            <path
-                                                d="M14.8127 4.25V1.10355C14.8127 0.90829 14.9776 0.75 15.181 0.75C15.2786 0.75 15.3723 0.78725 15.4414 0.85355L20.1735 5.39645C20.4094 5.62282 20.5418 5.92986 20.5418 6.25C20.5418 6.57014 20.4094 6.87718 20.1735 7.10355L15.4414 11.6464C15.3723 11.7128 15.2786 11.75 15.181 11.75C14.9776 11.75 14.8127 11.5917 14.8127 11.3964V8.25H11.7617C7.521 8.25 5.9585 11.75 5.9585 11.75V9.25C5.9585 6.48858 8.29035 4.25 11.1668 4.25H14.8127Z"
-                                                stroke="#777E91" strokeWidth="1.5"
-                                                strokeLinecap="round" strokeLinejoin="round"
-                                            />
-                                        </svg>
-                                    </div>
-
-                                    {flagUrl && (
-                                        <div className="audio-tour-img">
-                                            <img src={flagUrl} alt={card.flag?.alt || "Flag"} className="audio-flag" />
+                                            <div className="icons">
+                                                {/* Share icon (same as your HTML) */}
+                                                <svg
+                                                    width="22"
+                                                    height="19"
+                                                    viewBox="0 0 22 19"
+                                                    fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                >
+                                                    <path
+                                                        d="M8.04166 1.75H7C4.05372 1.75 2.58058 1.75 1.66529 2.62868C0.75 3.50736 0.75 4.92157 0.75 7.75V11.75C0.75 14.5784 0.75 15.9926 1.66529 16.8713C2.58058 17.75 4.05372 17.75 7 17.75H11.2066C14.1529 17.75 15.626 17.75 16.5413 16.8713C17.1343 16.302 17.3431 15.5079 17.4166 14.25"
+                                                        stroke="#777E91"
+                                                        strokeWidth="1.5"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                    <path
+                                                        d="M14.8127 4.25V1.10355C14.8127 0.90829 14.9776 0.75 15.181 0.75C15.2786 0.75 15.3723 0.78725 15.4414 0.85355L20.1735 5.39645C20.4094 5.62282 20.5418 5.92986 20.5418 6.25C20.5418 6.57014 20.4094 6.87718 20.1735 7.10355L15.4414 11.6464C15.3723 11.7128 15.2786 11.75 15.181 11.75C14.9776 11.75 14.8127 11.5917 14.8127 11.3964V8.25H11.7617C7.521 8.25 5.9585 11.75 5.9585 11.75V9.25C5.9585 6.48858 8.29035 4.25 11.1668 4.25H14.8127Z"
+                                                        stroke="#777E91"
+                                                        strokeWidth="1.5"
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                    />
+                                                </svg>
+                                            </div>
                                         </div>
-                                    )}
+
+                                        {/* PLAY LINE + TIME PILL */}
+                                        <div className="audio-progress-row">
+                                            <div className="icn-flex">
+                                                {/* small play icon */}
+                                                <div
+                                                    className="audio-play-icon"
+                                                    onClick={() => handlePlayPause(index, audioUrl)}
+                                                    style={{ cursor: audioUrl ? "pointer" : "default" }}
+                                                >
+                                                    <i className={`fa-solid ${isPlaying ? "fa-pause" : "fa-play"}`} />
+                                                </div>
+
+                                                {/* bar + knob */}
+                                                <div
+                                                    className="audio-progress-track"
+                                                    onClick={(e) => handleProgressClick(index, e)}
+                                                    style={{ cursor: audioUrl ? "pointer" : "default" }}
+                                                >
+                                                    <div
+                                                        className="audio-progress-fill"
+                                                        style={{ width: `${progressPercent}%` }}
+                                                    />
+                                                    <div
+                                                        className="audio-progress-knob"
+                                                        style={{ left: `${progressPercent}%` }}
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="audio-time-pill">
+                                                {formatTime(currentTime)} / {formatTime(duration)}
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         );
@@ -102,4 +331,3 @@ const AudioGridSection = ({ fields }) => {
 };
 
 export default AudioGridSection;
-

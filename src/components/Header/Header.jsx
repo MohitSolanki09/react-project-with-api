@@ -1,8 +1,9 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Header.css";
 import "../../assets/css/Responsive/Header_Responsive.css";
 import { fetchGlobalSettings } from "../../api/globalsetting";
+import CheckoutSidebar from "../CheckoutSidebar/CheckoutSidebar";
 
 import hamburger from "../../assets/images/Header/hamburger.svg";
 import closeicon from "../../assets/images/Header/hamburger_close.svg";
@@ -84,8 +85,8 @@ function Header() {
     const [data, setData] = useState(null);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [showIframe, setShowIframe] = useState(false);
+    const [iframeKey, setIframeKey] = useState(0); // Key to force fresh iframe creation
     const navigate = useNavigate();
-    const cleanupTimeoutRef = useRef(null);
 
     useEffect(() => {
         fetchGlobalSettings()
@@ -96,297 +97,145 @@ function Header() {
             .catch((err) => console.error("HEADER API ERROR:", err));
     }, []);
 
-    // Comprehensive cleanup function to restore page interactivity
-    const cleanupAfterIframeClose = useCallback(() => {
-        // Clear any pending timeouts
-        if (cleanupTimeoutRef.current) {
-            clearTimeout(cleanupTimeoutRef.current);
-        }
+    // Function to handle closing the iframe
+    const handleCloseIframe = useCallback(() => {
+        setShowIframe(false);
+        // Increment key to force fresh iframe creation next time
+        setIframeKey(prev => prev + 1);
 
-        // STEP 1: Force remove ALL iframe elements from DOM immediately
-        const existingIframes = document.querySelectorAll('#xola-multi-item-checkout-app, iframe[id*="xola"], iframe[src*="xola"], iframe');
-        existingIframes.forEach(iframe => {
-            try {
-                if (iframe) {
-                    // Remove all event listeners by cloning
-                    const newIframe = iframe.cloneNode(false);
-                    if (iframe.parentNode) {
-                        iframe.parentNode.replaceChild(newIframe, iframe);
-                        newIframe.remove();
-                    } else {
-                        iframe.remove();
-                    }
-                }
-            } catch (e) {
-                // Force remove even if there are errors
-                try {
-                    if (iframe && iframe.parentNode) {
-                        iframe.parentNode.removeChild(iframe);
-                    }
-                } catch (e2) {
-                    // Ignore
-                }
-            }
-        });
-
-        // STEP 2: IMMEDIATELY restore ALL body and html styles
-        const bodyStyles = ['overflow', 'position', 'width', 'height', 'paddingRight', 'marginRight', 'touchAction', 'userSelect', 'webkitOverflowScrolling', 'pointerEvents'];
-        bodyStyles.forEach(prop => {
-            document.body.style[prop] = '';
-        });
-
-        const htmlStyles = ['overflow', 'position', 'height', 'pointerEvents'];
-        htmlStyles.forEach(prop => {
-            document.documentElement.style[prop] = '';
-        });
-
-        // STEP 3: Remove ALL blocking elements with high z-index
-        const allElements = Array.from(document.querySelectorAll('*'));
-        allElements.forEach(el => {
-            try {
-                const zIndex = window.getComputedStyle(el).zIndex;
-                if ((zIndex === '99999' || zIndex === '999999' || zIndex === '100000') &&
-                    el.id !== 'xola-multi-item-checkout-app' &&
-                    el.tagName !== 'IFRAME' &&
-                    !el.classList.contains('header') &&
-                    !el.classList.contains('mobile-nav')) {
-                    el.remove();
-                }
-            } catch (e) {
-                // Ignore
-            }
-        });
-
-        // STEP 4: Restore ALL interactive elements immediately
-        const interactiveSelectors = ['a', 'button', '[role="button"]', '[onclick]', 'Link', '[href]'];
-        interactiveSelectors.forEach(selector => {
-            try {
-                const elements = document.querySelectorAll(selector);
-                elements.forEach(el => {
-                    el.style.pointerEvents = 'auto';
-                    el.style.cursor = '';
-                    el.style.opacity = '';
-                    el.style.visibility = '';
-                    el.style.zIndex = '';
-                    el.style.position = '';
-                    el.removeAttribute('disabled');
-                    el.removeAttribute('aria-disabled');
-                    el.removeAttribute('tabindex');
-                });
-            } catch (e) {
-                // Ignore
-            }
-        });
-
-        // STEP 5: Force React Router to re-initialize
-        window.history.pushState({}, '', window.location.href);
-        window.dispatchEvent(new PopStateEvent('popstate'));
-        window.dispatchEvent(new Event('hashchange'));
-        window.dispatchEvent(new Event('resize'));
-        window.dispatchEvent(new Event('scroll'));
-        window.dispatchEvent(new Event('focus'));
-        
-        // STEP 6: Force focus and scrolling
-        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
-            document.body.focus();
-            setTimeout(() => document.body.blur(), 0);
-        }
-
-        // Force reflows
-        void document.body.offsetHeight;
-        void document.documentElement.offsetHeight;
-        void document.body.scrollTop;
-        void window.scrollY;
-
-        // Enable scrolling
-        window.scrollTo(0, window.scrollY);
-
-        // STEP 7: Final cleanup pass after a delay
-        cleanupTimeoutRef.current = setTimeout(() => {
-            // One more aggressive pass
-            document.body.style.overflow = '';
-            document.documentElement.style.overflow = '';
-            
-            // Re-enable all navigation
-            const allLinks = document.querySelectorAll('a[href]');
-            allLinks.forEach(link => {
-                link.style.pointerEvents = 'auto';
-                link.style.cursor = 'pointer';
-            });
-
-            // Force React Router Links to work
-            const routerLinks = document.querySelectorAll('a[href^="/"]');
-            routerLinks.forEach(link => {
-                link.style.pointerEvents = 'auto';
-                link.style.cursor = 'pointer';
-            });
-
-            // Final reflow
-            void document.body.offsetHeight;
-            
-            // Trigger one more event
-            window.dispatchEvent(new Event('popstate'));
-        }, 100);
+        // Refresh page after a short delay to ensure everything works
+        setTimeout(() => {
+            window.location.reload();
+        }, 300);
     }, []);
 
-    // Handle cleanup when iframe closes - IMMEDIATE and AGGRESSIVE
-    useEffect(() => {
-        if (!showIframe) {
-            // IMMEDIATE synchronous cleanup
-            cleanupAfterIframeClose();
+    // Comprehensive cleanup function to restore page interactivity
+    const cleanupAfterIframeClose = useCallback(() => {
+        // Immediately restore body and html styles
+        document.body.style.overflow = '';
+        document.body.style.pointerEvents = '';
+        document.body.style.position = '';
+        document.body.style.width = '';
+        document.body.style.height = '';
+        document.documentElement.style.overflow = '';
+        document.documentElement.style.pointerEvents = '';
+        document.documentElement.style.position = '';
 
-            // Use requestAnimationFrame for immediate execution
-            requestAnimationFrame(() => {
-                cleanupAfterIframeClose();
+        // Remove blocking elements and restore interactivity
+        setTimeout(() => {
+            // Remove any blocking elements with high z-index
+            const allElements = Array.from(document.querySelectorAll('*'));
+            allElements.forEach(el => {
+                try {
+                    const zIndex = window.getComputedStyle(el).zIndex;
+                    const computedZ = parseInt(zIndex, 10);
+                    // Remove elements with very high z-index that might be blocking
+                    if (computedZ >= 99999 &&
+                        el.id !== 'root' &&
+                        el.id !== 'xola-multi-item-checkout-app' &&
+                        !el.classList.contains('header') &&
+                        !el.classList.contains('mobile-nav') &&
+                        el.tagName !== 'IFRAME' &&
+                        el.tagName !== 'SCRIPT' &&
+                        el.tagName !== 'STYLE') {
+                        // Check if it's a direct child of body/html and not in React root
+                        if (el.parentNode === document.body || el.parentNode === document.documentElement) {
+                            const rootElement = document.getElementById('root');
+                            if (!rootElement?.contains(el)) {
+                                el.remove();
+                            }
+                        }
+                    }
+                } catch (e) {
+                    // Ignore
+                }
             });
 
-            // Multiple cleanup passes to ensure everything is restored
-            const timeout1 = setTimeout(() => {
-                cleanupAfterIframeClose();
-            }, 10);
+            // Remove any external Xola elements
+            const rootElement = document.getElementById('root');
+            const externalXola = document.querySelectorAll('body > [id*="xola"]:not(#root), body > [class*="xola"]:not(#root)');
+            externalXola.forEach(el => {
+                try {
+                    if (el && !rootElement?.contains(el) && el.parentNode) {
+                        if (el.parentNode.contains(el)) {
+                            el.remove();
+                        }
+                    }
+                } catch (e) {
+                    // Ignore
+                }
+            });
 
-            const timeout2 = setTimeout(() => {
-                cleanupAfterIframeClose();
-            }, 50);
+            // Restore pointer events on all interactive elements
+            const interactiveElements = document.querySelectorAll('a, button, [role="button"], [onclick], [href], input, select, textarea');
+            interactiveElements.forEach(el => {
+                el.style.pointerEvents = 'auto';
+                el.style.cursor = '';
+                el.removeAttribute('disabled');
+                if (el.getAttribute('tabindex') === '-1') {
+                    el.removeAttribute('tabindex');
+                }
+            });
 
-            const timeout3 = setTimeout(() => {
-                cleanupAfterIframeClose();
-            }, 150);
+            // Force reflow to ensure styles are applied
+            void document.body.offsetHeight;
+            void document.documentElement.offsetHeight;
 
-            const timeout4 = setTimeout(() => {
-                cleanupAfterIframeClose();
-            }, 300);
+            // Enable scrolling
+            window.scrollTo(0, window.scrollY);
+        }, 50);
 
-            return () => {
-                clearTimeout(timeout1);
-                clearTimeout(timeout2);
-                clearTimeout(timeout3);
-                clearTimeout(timeout4);
-                if (cleanupTimeoutRef.current) {
-                    clearTimeout(cleanupTimeoutRef.current);
+        // Additional cleanup pass after a longer delay
+        setTimeout(() => {
+            document.body.style.overflow = '';
+            document.body.style.pointerEvents = '';
+            document.documentElement.style.overflow = '';
+            document.documentElement.style.pointerEvents = '';
+        }, 200);
+    }, []);
+
+    // Xola iframe URL
+    const IFRAME_URL = "https://x2-checkout.xola.app/flows/mvp?button=65ca41c9616c241cc600447d&xwm=eyJvcmlnaW4iOiJodHRwczovL3ZhbmNvdXZlcmxvb2tvdXQuY29tIiwiY2hhbm5lbCI6IkQyRUx6M2t6RGMzUnJuNHUifQ~~&canSendPII=true&origin=https%3A%2F%2Fvancouverlookout.com&xdm=true&gaClientId=GA1.1.2141742141.1762434671&xb_session_seller_website=vancouverlookout.com&xb_session_checkout_session_id=692d652709b5ac83f03601c7&xb_session_user_id=6927073338ee7c3016cb8bb3&xb_session_session_id=692d652709b5ac83f03601c5";
+
+    // Handle iframe open/close lifecycle - listen for Xola close messages
+    useEffect(() => {
+        if (showIframe) {
+            // Listen for postMessage from iframe (Xola sends close messages)
+            const handleMessage = (event) => {
+                // Check if message is from Xola domain
+                if (event.origin.includes('xola') ||
+                    event.origin.includes('xola.app') ||
+                    event.origin.includes('xola.com') ||
+                    event.data?.source === 'xola' ||
+                    event.data?.source === 'x2-checkout') {
+                    const data = event.data;
+                    const dataString = typeof data === 'string' ? data.toLowerCase() : '';
+                    const dataType = typeof data === 'object' ? data?.type?.toLowerCase() : '';
+                    const dataAction = typeof data === 'object' ? data?.action?.toLowerCase() : '';
+
+                    // Detect close messages
+                    if (data === 'close' ||
+                        dataString.includes('close') ||
+                        dataType === 'close' ||
+                        dataAction === 'close' ||
+                        data?.event === 'close' ||
+                        data?.closed === true ||
+                        data?.isClosed === true) {
+                        handleCloseIframe();
+                    }
                 }
             };
-        }
-    }, [showIframe, cleanupAfterIframeClose]);
 
-    // Detect when iframe closes to update state without page refresh
-    useEffect(() => {
-        if (!showIframe) {
-            return;
-        }
+            window.addEventListener('message', handleMessage);
 
-        // Prevent body scroll when iframe is open
-        const originalOverflow = document.body.style.overflow;
-        const originalPosition = document.body.style.position;
-        document.body.style.overflow = 'hidden';
-
-        // Listen for postMessage from iframe (Xola sends close messages)
-        const handleMessage = (event) => {
-            // Check if message is from Xola domain - be more permissive
-            if (event.origin.includes('xola') || 
-                event.origin.includes('xola.app') || 
-                event.origin.includes('xola.com') ||
-                event.data?.source === 'xola') {
-                // Common close message patterns - be more permissive
-                const data = event.data;
-                if (data === 'close' ||
-                    data?.type === 'close' ||
-                    data?.action === 'close' ||
-                    data?.event === 'close' ||
-                    data?.message === 'close' ||
-                    data?.command === 'close' ||
-                    data?.closed === true ||
-                    data?.isClosed === true ||
-                    (typeof data === 'object' && Object.keys(data).length === 0)) {
-                    setShowIframe(false);
-                    // Immediate cleanup
-                    requestAnimationFrame(() => {
-                        cleanupAfterIframeClose();
-                    });
-                }
-            }
-        };
-
-        // Check if iframe is removed from DOM or hidden
-        const checkIframeStatus = () => {
-            const iframe = document.getElementById('xola-multi-item-checkout-app');
-            if (iframe) {
-                const styles = window.getComputedStyle(iframe);
-                const rect = iframe.getBoundingClientRect();
-                // If iframe is hidden, removed, or has zero dimensions, close it
-                if (styles.display === 'none' ||
-                    styles.visibility === 'hidden' ||
-                    !iframe.parentNode ||
-                    rect.width === 0 ||
-                    rect.height === 0 ||
-                    styles.opacity === '0' ||
-                    styles.zIndex === '0' ||
-                    styles.zIndex === '-1') {
-                    setShowIframe(false);
-                    // Immediate cleanup using requestAnimationFrame
-                    requestAnimationFrame(() => {
-                        cleanupAfterIframeClose();
-                    });
-                }
-            } else if (showIframe) {
-                // Iframe was removed from DOM - close immediately
-                setShowIframe(false);
-                // Immediate cleanup using requestAnimationFrame
-                requestAnimationFrame(() => {
-                    cleanupAfterIframeClose();
-                });
-            }
-        };
-
-        // MutationObserver to detect if iframe is removed or modified
-        const observer = new MutationObserver(checkIframeStatus);
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true,
-            attributes: true,
-            attributeFilter: ['style', 'class']
-        });
-
-        // Handle Escape key to close iframe
-        const handleEscape = (e) => {
-            if (e.key === 'Escape' && showIframe) {
-                setShowIframe(false);
-            }
-        };
-
-        // More frequent check as backup (every 100ms for faster detection)
-        const intervalId = setInterval(checkIframeStatus, 100);
-
-        window.addEventListener('message', handleMessage);
-        window.addEventListener('keydown', handleEscape);
-
-        return () => {
-            window.removeEventListener('message', handleMessage);
-            window.removeEventListener('keydown', handleEscape);
-            observer.disconnect();
-            clearInterval(intervalId);
-            // Restore body styles
-            document.body.style.overflow = originalOverflow;
-            document.body.style.position = originalPosition;
-            // Cleanup when effect unmounts
+            return () => {
+                window.removeEventListener('message', handleMessage);
+            };
+        } else {
+            // Cleanup when iframe closes
             cleanupAfterIframeClose();
-        };
-    }, [showIframe, cleanupAfterIframeClose]);
-
-    // Force re-render to ensure links are clickable after iframe closes
-    const [, forceUpdate] = useState({});
-    const triggerUpdate = () => forceUpdate({});
-
-    // When iframe closes, trigger a re-render to ensure all links work
-    useEffect(() => {
-        if (!showIframe) {
-            // Small delay to ensure cleanup completes first
-            const timer = setTimeout(() => {
-                triggerUpdate();
-            }, 100);
-            return () => clearTimeout(timer);
         }
-    }, [showIframe]);
+    }, [showIframe, cleanupAfterIframeClose, handleCloseIframe]);
 
     if (!data) return null;
 
@@ -444,6 +293,7 @@ function Header() {
                                 <button
                                     className="buy"
                                     onClick={() => {
+                                        setIframeKey(prev => prev + 1); // Force fresh iframe
                                         setShowIframe(true);
                                     }}
                                 >
@@ -517,6 +367,7 @@ function Header() {
                                     <button
                                         className="buy mobile-buy"
                                         onClick={() => {
+                                            setIframeKey(prev => prev + 1); // Force fresh iframe
                                             setShowIframe(true);
                                             closeMenu(); // if needed
                                         }}
@@ -533,53 +384,16 @@ function Header() {
                     </div>
                 )}
             </header>
-            {/* 👇 IFRAME - Uses built-in styles from iframe itself */}
-            {showIframe && (
-                <iframe
-                    key="xola-iframe"
-                    id="xola-multi-item-checkout-app"
-                    src="https://x2-checkout.xola.app/flows/mvp?button=65ca41c9616c241cc600447d&amp;xwm=eyJvcmlnaW4iOiJodHRwczovL3ZhbmNvdXZlcmxvb2tvdXQuY29tIiwiY2hhbm5lbCI6IkQyRUx6M2t6RGMzUnJuNHUifQ~~&amp;canSendPII=true&amp;origin=https%3A%2F%2Fvancouverlookout.com&amp;xdm=true&amp;gaClientId=GA1.1.2141742141.1762434671&amp;xb_session_seller_website=vancouverlookout.com&amp;xb_session_checkout_session_id=692d652709b5ac83f03601c7&amp;xb_session_user_id=6927073338ee7c3016cb8bb3&amp;xb_session_session_id=692d652709b5ac83f03601c5"
-                    frameBorder="0"
-                    allow="payment"
-                    allowpaymentrequest="true"
-                    style={{
-                        position: 'fixed',
-                        left: '0px',
-                        right: '0px',
-                        top: '0px',
-                        margin: '0px auto',
-                        zIndex: 99999,
-                        width: '100%',
-                        height: '100%',
-                        overflow: 'hidden auto'
-                    }}
-                    onLoad={() => {
-                        // Listen for iframe close events
-                        try {
-                            const iframe = document.getElementById('xola-multi-item-checkout-app');
-                            if (iframe && iframe.contentWindow) {
-                                // Try to detect when iframe tries to close
-                                iframe.contentWindow.addEventListener('beforeunload', () => {
-                                    setShowIframe(false);
-                                });
-                            }
-                        } catch (e) {
-                            // Cross-origin restrictions - ignore
-                        }
-                    }}
-                ></iframe>
-            )}
+
+            {/* Custom Checkout Sidebar */}
+            <CheckoutSidebar
+                isOpen={showIframe}
+                onClose={handleCloseIframe}
+                iframeKey={iframeKey}
+                iframeUrl={IFRAME_URL}
+            />
         </>
     );
 }
 
 export default Header;
-
-
-
-
-
-
-
-
-

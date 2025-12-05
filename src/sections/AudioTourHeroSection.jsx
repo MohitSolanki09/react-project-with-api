@@ -8,7 +8,20 @@ const AudioTourHeroSection = ({ fields }) => {
     const heading = sanitize(fields.heading);
     const description = sanitize(fields.description);
     const stats = Array.isArray(fields.stats) ? fields.stats : [];
-    const backgroundImage = fields.background_image?.url || fields.background_image?.sizes?.['2048x2048'] || fields.background_image?.sizes?.large || fields.background_image?.sizes?.['1536x1536'] || null;
+    
+    // Get background image URL from API response
+    const getBackgroundImageUrl = (bgImage) => {
+        if (!bgImage) return null;
+        // Priority: url > 2048x2048 > large > 1536x1536 > medium_large
+        return bgImage.url 
+            || bgImage.sizes?.['2048x2048'] 
+            || bgImage.sizes?.large 
+            || bgImage.sizes?.['1536x1536'] 
+            || bgImage.sizes?.medium_large
+            || null;
+    };
+    
+    const backgroundImage = getBackgroundImageUrl(fields.background_image);
 
     // Get icon URL from API response
     const getIconUrl = (icon) => {

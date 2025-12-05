@@ -1,0 +1,219 @@
+/* ===== RESPONSIVE STYLES FOR KNOW BEFORE YOU GO ===== */
+
+/* 1200px */
+@media (max-width: 1200px) {
+    .know__inner {
+        max-width: 100%;
+        gap: 60px;
+        padding: 0 40px;
+    }
+
+    .know__right .know__image-wrap {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .know-section {
+        padding: 80px 40px;
+    }
+}
+
+/* 1024px */
+@media (max-width: 1024px) {
+    .kbyg-hero {
+        padding: 80px 0;
+        margin: 20px 20px;
+    }
+
+    .kbyg-hero h2 {
+        font-size: 42px;
+        line-height: 58px;
+    }
+
+    .know-section {
+        padding: 60px 30px;
+    }
+
+    .know__inner {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        padding: 0;
+    }
+
+    .know__title {
+        font-size: 36px;
+        line-height: 42px;
+    }
+
+    .know__subtitle {
+        font-size: 17px;
+        line-height: 25px;
+    }
+
+    .know__right {
+        order: -1;
+        display: flex;
+        justify-content: center;
+    }
+
+    .know__right .know__image-wrap {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    details[open] .know_faq-item_content {
+        margin: 0 20px 0 70px;
+    }
+}
+
+/* 768px */
+@media (max-width: 768px) {
+    .kbyg-hero {
+        padding: 60px 20px;
+        margin: 20px 10px;
+        border-radius: 24px;
+    }
+
+    .kbyg-hero h2 {
+        font-size: 32px;
+        line-height: 44px;
+    }
+
+    .know-section {
+        padding: 40px 20px;
+    }
+
+    .know__inner {
+        gap: 40px;
+    }
+
+    .know__title {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .know__subtitle {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .know__faq-list {
+        margin: 24px 0 0 0;
+    }
+
+    .know_faq-row {
+        padding: 24px 0;
+    }
+
+    .know_faq-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .know_faq-heading_title {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    .know_faq-heading_subtitle {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .know__right .know__image-wrap {
+        max-width: 100%;
+    }
+
+    details[open] .know_faq-item_content {
+        margin: 0 10px 0 60px;
+    }
+
+    details[open] .know_faq-item_content p {
+        font-size: 14px;
+        line-height: 21px;
+    }
+}
+
+/* 480px */
+@media (max-width: 480px) {
+    .kbyg-hero {
+        padding: 40px 16px;
+        margin: 16px 8px;
+        border-radius: 20px;
+    }
+
+    .kbyg-hero h2 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .know-section {
+        padding: 32px 16px;
+    }
+
+    .know__inner {
+        gap: 32px;
+    }
+
+    .know__title {
+        font-size: 24px;
+        line-height: 30px;
+        margin: 0 0 8px;
+    }
+
+    .know__subtitle {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .know__faq-list {
+        margin: 20px 0 0 0;
+    }
+
+    .know_faq-row {
+        padding: 20px 0;
+    }
+
+    .know_faq-item_summary {
+        gap: 12px;
+    }
+
+    .know_faq-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .know_faq-heading_title {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .know_faq-heading_subtitle {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+    .know_faq-item_summary::after {
+        width: 28px;
+        height: 28px;
+        background-size: 14px 14px;
+    }
+
+    .know__right .know__image-wrap {
+        border-radius: 16px;
+    }
+
+    details[open] .know_faq-item_content {
+        margin: 0 0 0 52px;
+        gap: 10px;
+    }
+
+    details[open] .know_faq-item_content p {
+        font-size: 13px;
+        line-height: 20px;
+    }
+}

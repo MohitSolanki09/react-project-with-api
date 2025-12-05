@@ -114,6 +114,7 @@
     .contact-section {
         padding: 32px 0 64px 0;
     }
+
 }
 
 /*  768px */
@@ -305,6 +306,7 @@
         word-wrap: break-word;
         max-width: 220px;
     }
+
 }
 
 /* 480px */
@@ -554,3 +556,5 @@
         gap: 32px;
     }
 }
+
+
