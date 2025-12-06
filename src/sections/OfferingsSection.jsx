@@ -21,7 +21,7 @@ const OfferingsSection = ({ fields }) => {
                 <div className="offerings-wrap">
 
                     {(eyebrow || title) && (
-                        <div className="offerings-head">
+                        <div className="offerings-head" data-stagger-index="0">
                             {eyebrow && <span className="eyebrow">{eyebrow}</span>}
                             {title && <h2>{title}</h2>}
                         </div>
@@ -45,6 +45,7 @@ const OfferingsSection = ({ fields }) => {
                                         key={`${card.title || "card"}-${index}`}
                                         style={backgroundStyle}
                                         aria-label="Open"
+                                        data-stagger-index={index + 1}
                                     >
                                         <div className="off-overlay">
                                             <div className="off-content">

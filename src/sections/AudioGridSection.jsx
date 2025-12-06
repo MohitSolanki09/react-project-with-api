@@ -18,7 +18,9 @@ const AudioGridSection = ({ fields }) => {
     const [currentTimes, setCurrentTimes] = useState({});
     const [durations, setDurations] = useState({});
     const [progress, setProgress] = useState({});
+    const [isDragging, setIsDragging] = useState(null); // Track which audio is being dragged
     const audioRefs = useRef({});
+    const dragRef = useRef({ index: null, startX: 0 });
 
     // Get cards array (handle null/undefined safely)
     const cards = fields && Array.isArray(fields.cards) ? fields.cards : [];
@@ -168,15 +170,14 @@ const AudioGridSection = ({ fields }) => {
         };
     }, [cards, handleLoadedMetadata, handleEnded]);
 
-    // Handle progress bar click
-    const handleProgressClick = (index, e) => {
+    // Calculate progress from event position (works for both mouse and touch)
+    const calculateProgress = useCallback((index, clientX, progressTrack) => {
         const audio = audioRefs.current[index];
         if (!audio || !audio.duration) return;
 
-        const progressTrack = e.currentTarget;
         const rect = progressTrack.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const percentage = clickX / rect.width;
+        const x = clientX - rect.left;
+        const percentage = Math.max(0, Math.min(1, x / rect.width));
         const newTime = percentage * audio.duration;
 
         audio.currentTime = newTime;
@@ -188,14 +189,91 @@ const AudioGridSection = ({ fields }) => {
             ...prev,
             [index]: percentage * 100,
         }));
+    }, []);
+
+    // Handle progress bar click
+    const handleProgressClick = (index, e) => {
+        // Only handle click if not dragging
+        if (isDragging === index) return;
+        calculateProgress(index, e.clientX, e.currentTarget);
     };
+
+    // Mouse drag handlers
+    const handleMouseDown = (index, e) => {
+        e.preventDefault();
+        setIsDragging(index);
+        dragRef.current = { index, startX: e.clientX };
+        calculateProgress(index, e.clientX, e.currentTarget);
+    };
+
+    const handleMouseMove = useCallback((e) => {
+        if (isDragging === null) return;
+        const index = isDragging;
+        const progressTrack = document.querySelector(
+            `.audio-card[data-card-index="${index}"] .audio-progress-track`
+        );
+        if (progressTrack) {
+            calculateProgress(index, e.clientX, progressTrack);
+        }
+    }, [isDragging, calculateProgress]);
+
+    const handleMouseUp = useCallback(() => {
+        setIsDragging(null);
+        dragRef.current = { index: null, startX: 0 };
+    }, []);
+
+    // Touch drag handlers
+    const handleTouchStart = (index, e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        setIsDragging(index);
+        dragRef.current = { index, startX: touch.clientX };
+        calculateProgress(index, touch.clientX, e.currentTarget);
+    };
+
+    const handleTouchMove = useCallback((e) => {
+        if (isDragging === null) return;
+        e.preventDefault();
+        const touch = e.touches[0];
+        const index = isDragging;
+        const progressTrack = document.querySelector(
+            `.audio-card[data-card-index="${index}"] .audio-progress-track`
+        );
+        if (progressTrack) {
+            calculateProgress(index, touch.clientX, progressTrack);
+        }
+    }, [isDragging, calculateProgress]);
+
+    const handleTouchEnd = useCallback(() => {
+        setIsDragging(null);
+        dragRef.current = { index: null, startX: 0 };
+    }, []);
+
+    // Add global event listeners for dragging
+    useEffect(() => {
+        if (isDragging !== null) {
+            document.addEventListener('mousemove', handleMouseMove);
+            document.addEventListener('mouseup', handleMouseUp);
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            document.addEventListener('touchend', handleTouchEnd);
+            document.addEventListener('touchcancel', handleTouchEnd);
+        }
+
+        return () => {
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+            document.removeEventListener('touchmove', handleTouchMove);
+            document.removeEventListener('touchend', handleTouchEnd);
+            document.removeEventListener('touchcancel', handleTouchEnd);
+        };
+    }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
 
     // Early returns after all hooks
     if (!fields) return null;
     if (!cards.length) return null;
 
     return (
-        <section className="audio-grid aos-fade-up">
+        <section className="audio-grid">
             <div className="canvas">
                 <div className="audio-grid-inner">
                     {cards.map((card, index) => {
@@ -212,7 +290,7 @@ const AudioGridSection = ({ fields }) => {
 
                         return (
                             <div
-                                className="audio-card aos-fade-up"
+                                className="audio-card"
                                 key={index}
                                 data-card-index={index}
                             >
@@ -300,9 +378,16 @@ const AudioGridSection = ({ fields }) => {
 
                                                 {/* bar + knob */}
                                                 <div
-                                                    className="audio-progress-track"
+                                                    className={`audio-progress-track ${isDragging === index ? 'dragging' : ''}`}
                                                     onClick={(e) => handleProgressClick(index, e)}
-                                                    style={{ cursor: audioUrl ? "pointer" : "default" }}
+                                                    onMouseDown={(e) => handleMouseDown(index, e)}
+                                                    onTouchStart={(e) => handleTouchStart(index, e)}
+                                                    style={{ 
+                                                        cursor: audioUrl ? "pointer" : "default",
+                                                        touchAction: "none",
+                                                        userSelect: "none",
+                                                        WebkitUserSelect: "none"
+                                                    }}
                                                 >
                                                     <div
                                                         className="audio-progress-fill"

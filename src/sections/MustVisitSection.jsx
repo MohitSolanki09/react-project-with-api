@@ -370,7 +370,7 @@ const MustVisitSection = ({ fields, sectionId }) => {
             <section className="must-visit">
                 <div className="mv-wrap">
                     {(eyebrow || title) && (
-                        <div className="mv-head">
+                        <div className="mv-head" data-stagger-index="0">
                             {eyebrow && <span className="mv-eyebrow">{eyebrow}</span>}
                             {title && <h2 className="mv-title">{title}</h2>}
                         </div>
@@ -406,7 +406,7 @@ const MustVisitSection = ({ fields, sectionId }) => {
                 <section className="must-visit-mobile">
                     <div className="mv-wrap-m">
                         {(eyebrow || title) && (
-                            <div className="mv-head-m">
+                            <div className="mv-head-m" data-stagger-index="0">
                                 {eyebrow && <span className="mv-eyebrow-m">{eyebrow}</span>}
                                 {title && <h2 className="mv-title-m">{title}</h2>}
                             </div>

@@ -115,7 +115,7 @@ export default function KnowBeforeYouGo() {
     return (
         <section className="kbyg-section">
             {error && <div className="page-error">{error}</div>}
-            <div className="canvas">
+            <div className="canvas kbyg-canvas">
                 <PageSections sections={sections} animateHero={true} />
             </div>
         </section>

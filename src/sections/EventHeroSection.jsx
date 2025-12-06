@@ -77,30 +77,33 @@ const EventHeroSection = ({ fields }) => {
     return (
         <div className="canvas event-sec-1">
             <section className="event_hero">
-                <div
-                    className="event_hero_image"
-                    style={{
-                        backgroundImage: `url(${desktopImg})`,
-                        backgroundSize: "cover",
-                        backgroundPosition: "center",
-                        backgroundRepeat: "no-repeat"
-                    }}
-                >
-                    {/* Mobile override */}
-                    <style>
-                        {`
+                <div className="event_hero_inner">
+
+                    <div
+                        className="event_hero_image"
+                        style={{
+                            backgroundImage: `url(${desktopImg})`,
+                            backgroundSize: "cover",
+                            backgroundPosition: "center",
+                            backgroundRepeat: "no-repeat"
+                        }}
+                    >
+                        {/* Mobile override */}
+                        <style>
+                            {`
                         @media (max-width: 768px) {
                             .event_hero_image {
                                 background-image: url(${mobileImg}) !important;
                             }
                         }
                         `}
-                    </style>
+                        </style>
 
-                    <div className="container">
-                        <div className="overlay-content">
-                            {heading && <h1 className="banner-heading">{heading}</h1>}
-                            {description && <p>{description}</p>}
+                        <div className="container">
+                            <div className="overlay-content">
+                                {heading && <h1 className="banner-heading">{heading}</h1>}
+                                {description && <p>{description}</p>}
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -55,25 +55,24 @@ const LookoutSection = ({ fields }) => {
     if (!shouldRender) return null;
 
     return (
-        <section className="section-lookout" >
+        <section className="section-lookout">
             <div className="canvas">
                 <div className="lookout-inner">
 
                     {logoUrl && (
-                        <div className="lookout-title ">
+                        <div className="lookout-title" data-stagger-index="0">
                             <img src={logoUrl} alt={data.logo?.alt || "Lookout Logo"} />
                         </div>
                     )}
 
-                    <div className="lookout-card">
-
+                    <div className="lookout-card" data-stagger-index="1">
                         <div className="lookout-left">
-                            {text && <p className="lookout-text">{text}</p>}
+                            {text && <p className="lookout-text" data-stagger-index="2">{text}</p>}
 
                             {stats.length > 0 && (
                                 <div className="lookout-stats">
                                     {stats.map((stat, index) => (
-                                        <div className="stat" key={`${stat.number || "stat"}-${index}`}>
+                                        <div className="stat" key={`${stat.number || "stat"}-${index}`} data-stagger-index={3 + index}>
                                             {sanitize(stat.number) && <h2>{stat.number}</h2>}
                                             {sanitize(stat.label) && <p>{stat.label}</p>}
                                         </div>
@@ -83,7 +82,7 @@ const LookoutSection = ({ fields }) => {
                         </div>
 
                         {imageUrl && (
-                            <div className="lookout-right">
+                            <div className="lookout-right" data-stagger-index={3 + stats.length}>
                                 <img src={imageUrl} alt={data.image?.alt || "Vancouver Lookout"} />
                             </div>
                         )}

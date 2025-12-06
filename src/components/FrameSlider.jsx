@@ -68,39 +68,39 @@ export default function FrameSlider() {
     };
 
     return (
-        <div className="social">
-            <div className="social-header">
-                <h2>
-                    Share your <span>Vancouver view</span> from above with everyone
-                </h2>
+            <div className="social">
+                <div className="social-header">
+                    <h2>
+                        Share your <span>Vancouver view</span> from above with everyone
+                    </h2>
 
-                <p className="tagline">
-                    TAG US @VANCOUVERLOOKOUT — <strong>#SEEITALLFROMHERE</strong>
-                </p>
+                    <p className="tagline">
+                        TAG US @VANCOUVERLOOKOUT — <strong>#SEEITALLFROMHERE</strong>
+                    </p>
 
-                <button className="social-btn">
-                    <p>Let's See Your View</p>
-                    <img src={arrowRightUp} alt="Arrow Right Up" />
-                </button>
-            </div>
+                    <button className="social-btn">
+                        <p>Let's See Your View</p>
+                        <img src={arrowRightUp} alt="Arrow Right Up" />
+                    </button>
+                </div>
 
             <div className="slider-wrapper">
                 <div className="mobile-frame">
-                    <img src={mobileFrame} alt="Mobile Frame" />
-                </div>
+                        <img src={mobileFrame} alt="Mobile Frame" />
+                    </div>
 
-                <img src={flag1} className="flag flag1" alt="flag1" />
-                <img src={flag2} className="flag flag2" alt="flag2" />
-                <img src={flag3} className="flag flag3" alt="flag3" />
-                <img src={flag4} className="flag flag4" alt="flag4" />
-                <img src={flag5} className="flag flag5" alt="flag5" />
+                    <img src={flag1} className="flag flag1" alt="flag1" />
+                    <img src={flag2} className="flag flag2" alt="flag2" />
+                    <img src={flag3} className="flag flag3" alt="flag3" />
+                    <img src={flag4} className="flag flag4" alt="flag4" />
+                    <img src={flag5} className="flag flag5" alt="flag5" />
 
                 <Slider {...settings}>
                     {sliderImages.map((img, index) => (
                         <div className="frame-slide" key={index}>
                             <img src={img} alt={`View ${index + 1}`} />
-                        </div>
-                    ))}
+                            </div>
+                        ))}
                 </Slider>
             </div>
         </div>

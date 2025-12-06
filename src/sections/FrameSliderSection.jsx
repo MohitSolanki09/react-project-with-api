@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { Splide, SplideSlide } from '@splidejs/react-splide';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
@@ -28,7 +28,7 @@ const sanitizeImage = (image) => {
 const FrameSliderSection = ({ fields }) => {
     const navigate = useNavigate();
     const phoneRef = useRef(null);
-    
+
     // Refs for Splide instances
     const splideLeft2Ref = useRef(null);
     const splideLeftRef = useRef(null);
@@ -36,7 +36,7 @@ const FrameSliderSection = ({ fields }) => {
     const splideRightRef = useRef(null);
     const splideRight2Ref = useRef(null);
     const swiperRef = useRef(null);
-    
+
     const [autoplayInterval, setAutoplayInterval] = useState(null);
 
     // Helper to check if URL is internal
@@ -178,7 +178,7 @@ const FrameSliderSection = ({ fields }) => {
     // Start autoplay after component mounts - matching reference code (1 second delay)
     useEffect(() => {
         if (!sanitizedData) return;
-        
+
         const timer = setTimeout(() => {
             startAutoplay();
         }, 1000); // 1 second delay as per reference
@@ -253,6 +253,7 @@ const FrameSliderSection = ({ fields }) => {
 
             {/* Slider Section */}
             <div className="slider-container">
+                <div className="slider-container__bottom-fade"></div>
                 <div className="mobile-frame" ref={phoneRef}>
                     <img
                         src={mobileFrame?.url || mobileFrameFallback}
@@ -260,7 +261,7 @@ const FrameSliderSection = ({ fields }) => {
                     />
                 </div>
 
-                <img src={flags[0].url} className={flags[0].className} alt={flags[0].alt} />
+                <img src={flags[4].url} className={flags[0].className} alt={flags[0].alt} />
                 <img src={flags[1].url} className={flags[1].className} alt={flags[1].alt} />
                 <img src={flags[2].url} className={flags[2].className} alt={flags[2].alt} />
                 <img src={flags[3].url} className={flags[3].className} alt={flags[3].alt} />
@@ -276,14 +277,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SplideSlide key={`left2-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SplideSlide>
                         ))}
                     </Splide>
@@ -296,14 +297,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SplideSlide key={`left-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SplideSlide>
                         ))}
                     </Splide>
@@ -316,14 +317,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SplideSlide key={`center-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SplideSlide>
                         ))}
                     </Splide>
@@ -346,14 +347,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SwiperSlide key={`swiper-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SwiperSlide>
                         ))}
                     </Swiper>
@@ -366,14 +367,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SplideSlide key={`right-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SplideSlide>
                         ))}
                     </Splide>
@@ -386,14 +387,14 @@ const FrameSliderSection = ({ fields }) => {
                     >
                         {sliderImages.map((img, index) => (
                             <SplideSlide key={`right2-${index}`}>
-                                <a href="#" className="slide_image-wrapper">
+                                <Link to="#" className="slide_image-wrapper">
                                     <img
                                         src={img.url}
                                         alt={img.alt || `View ${index + 1}`}
                                         className="slide_image"
                                         loading="lazy"
                                     />
-                                </a>
+                                </Link>
                             </SplideSlide>
                         ))}
                     </Splide>
@@ -405,4 +406,3 @@ const FrameSliderSection = ({ fields }) => {
 };
 
 export default FrameSliderSection;
-

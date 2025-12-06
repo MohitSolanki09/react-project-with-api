@@ -238,18 +238,56 @@ section.offerings {
     overflow: hidden;
     position: relative;
     align-items: end;
-    background-position: 50%;
+    background-position: center;
     background-size: cover;
     display: flex;
     justify-content: end;
     min-height: 523px;
+    width: 380px;
     transform: scale(1);
-    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    will-change: transform;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    will-change: transform, opacity;
 }
 
-.off-card:hover {
-    transform: scale(1.05);
+.off-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: inherit;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: scale(1);
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Combine stagger animation with hover scale */
+.off-card.aos-fade-up {
+    transform: translateY(60px) scale(1);
+    opacity: 0;
+}
+
+.off-card.aos-fade-up.aos-animate {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.off-card:hover::after {
+    transform: scale(1.1);
+}
+
+.off-card.aos-fade-up:hover {
+    transform: translateY(0) scale(1);
+}
+
+.off-card.aos-fade-up:hover::after {
+    transform: scale(1.1);
 }
 
 .off-card img {
@@ -258,6 +296,7 @@ section.offerings {
     object-fit: cover;
     object-position: center;
     width: 380px;
+    transition: transform 0.3s ease;
 }
 
 .off-gradient {
@@ -268,6 +307,16 @@ section.offerings {
     position: absolute;
     right: 1px;
     top: 345px;
+    z-index: 1;
+}
+
+.off-overlay {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
 }
 
 .off-content {
@@ -281,6 +330,8 @@ section.offerings {
     justify-content: space-between;
     padding: 34px 32px;
     width: 100%;
+    position: relative;
+    z-index: 2;
 }
 
 .off-sub-content {
@@ -303,6 +354,7 @@ section.offerings {
     font-weight: 400;
     letter-spacing: -1%;
     line-height: 24px;
+    max-width: 239px;
 }
 
 .off-cta {
@@ -327,7 +379,6 @@ section.offerings {
 .section-lookout {
     /* background: linear-gradient(180deg, #f5f5f5 71.14%, #fff); */
     background: linear-gradient(180deg, #F5F5F5 71.14%, #FFFFFF 100%);
-
     overflow: visible;
     position: relative;
     z-index: 1;
@@ -438,6 +489,7 @@ section.offerings {
     border-top-right-radius: 20px;
     height: 100%;
     object-fit: cover;
+    width: 100%;
 }
 
 .lookout-right {
@@ -642,7 +694,7 @@ section.offerings {
 /* ===== TESTIMONIALS SECTION ===== */
 .t-section {
     /* padding: 100px 120px 40px; */
-    padding: 80px 120px;
+    padding: 80px 100px;
 }
 
 .t-wrap {
@@ -731,7 +783,7 @@ section.offerings {
     flex-direction: column;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: 52px 40px 32px 52px;
+    padding: 52px 40px 24px 52px;
     position: relative;
 }
 
@@ -825,12 +877,19 @@ section.offerings {
     position: relative;
 }
 
-/* All sections slide up from bottom to top - 0.5s duration */
+
+aos effect home
+
+/* All sections slide up from bottom to top - Smooth CareKernel style animation */
 .aos-fade-up {
     opacity: 0;
-    transform: translateY(60px);
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    transform: translateY(50px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    transform-style: preserve-3d;
 }
 
 .aos-fade-up.aos-animate {
@@ -838,7 +897,482 @@ section.offerings {
     transform: translateY(0);
 }
 
-/* Hero/Banner sections - 1s duration */
+/* Hero/Banner sections - Longer duration for hero sections */
 .aos-fade-up.aos-hero {
-    transition: opacity 1s ease-out, transform 1s ease-out;
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* Stagger effect for sections - Smooth cascading animation with refined timing */
+.page-section[data-section-index="0"] {
+    transition-delay: 0s;
+}
+
+.page-section[data-section-index="1"] {
+    transition-delay: 0.08s;
+}
+
+.page-section[data-section-index="2"] {
+    transition-delay: 0.16s;
+}
+
+.page-section[data-section-index="3"] {
+    transition-delay: 0.24s;
+}
+
+.page-section[data-section-index="4"] {
+    transition-delay: 0.32s;
+}
+
+.page-section[data-section-index="5"] {
+    transition-delay: 0.4s;
+}
+
+.page-section[data-section-index="6"] {
+    transition-delay: 0.48s;
+}
+
+.page-section[data-section-index="7"] {
+    transition-delay: 0.56s;
+}
+
+.page-section[data-section-index="8"] {
+    transition-delay: 0.64s;
+}
+
+.page-section[data-section-index="9"] {
+    transition-delay: 0.72s;
+}
+
+.page-section[data-section-index="10"] {
+    transition-delay: 0.8s;
+}
+
+.page-section[data-section-index="11"] {
+    transition-delay: 0.88s;
+}
+
+.page-section[data-section-index="12"] {
+    transition-delay: 0.96s;
+}
+
+/* ===== STAGGER ANIMATIONS FOR CHILD ELEMENTS - CareKernel Style ===== */
+/* Child elements animate in sequence when parent section becomes visible */
+
+/* Base stagger animation - elements start hidden */
+.page-section.aos-fade-up [data-stagger-index] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+}
+
+/* When parent section is animated, child elements become visible with stagger */
+.page-section.aos-animate [data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger delays for child elements - Smooth incremental delays */
+[data-stagger-index="0"] {
+    transition-delay: 0s;
+}
+
+[data-stagger-index="1"] {
+    transition-delay: 0.08s;
+}
+
+[data-stagger-index="2"] {
+    transition-delay: 0.16s;
+}
+
+[data-stagger-index="3"] {
+    transition-delay: 0.24s;
+}
+
+[data-stagger-index="4"] {
+    transition-delay: 0.32s;
+}
+
+[data-stagger-index="5"] {
+    transition-delay: 0.4s;
+}
+
+[data-stagger-index="6"] {
+    transition-delay: 0.48s;
+}
+
+[data-stagger-index="7"] {
+    transition-delay: 0.56s;
+}
+
+[data-stagger-index="8"] {
+    transition-delay: 0.64s;
+}
+
+[data-stagger-index="9"] {
+    transition-delay: 0.72s;
+}
+
+[data-stagger-index="10"] {
+    transition-delay: 0.8s;
+}
+
+[data-stagger-index="11"] {
+    transition-delay: 0.88s;
+}
+
+[data-stagger-index="12"] {
+    transition-delay: 0.96s;
+}
+
+/* Hero Section Child Elements */
+.page-section.aos-fade-up .hours-card[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.page-section.aos-animate .hours-card[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .hours-title[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.page-section.aos-animate .hours-title[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .hc-alert[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-section.aos-animate .hc-alert[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .hc-link-wrapper[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+.page-section.aos-animate .hc-link-wrapper[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Offerings Section Child Elements */
+.page-section.aos-fade-up .offerings-head[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.page-section.aos-animate .offerings-head[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Offerings Cards - One by one animation */
+.page-section.aos-fade-up .off-card[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+}
+
+.page-section.aos-animate .off-card[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Specific delays for each card to appear one-by-one */
+.page-section.aos-fade-up .off-card[data-stagger-index="1"] {
+    transition-delay: 0.1s;
+}
+
+.page-section.aos-fade-up .off-card[data-stagger-index="2"] {
+    transition-delay: 0.2s;
+}
+
+.page-section.aos-fade-up .off-card[data-stagger-index="3"] {
+    transition-delay: 0.3s;
+}
+
+/* Lookout Section Child Elements */
+.page-section.aos-fade-up .lookout-title[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.page-section.aos-animate .lookout-title[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .lookout-text[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.page-section.aos-animate .lookout-text[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .lookout-stats .stat[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.page-section.aos-animate .lookout-stats .stat[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .lookout-right[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(45px);
+}
+
+.page-section.aos-animate .lookout-right[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Lookout Card - appears after title */
+.page-section.aos-fade-up .lookout-card[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .lookout-card[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+/* Must Visit Section Child Elements */
+.page-section.aos-fade-up .mv-head[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.page-section.aos-animate .mv-head[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Must Visit Logos - stagger animation */
+.page-section.aos-fade-up .mv-logo[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .mv-logo[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Must Visit Mobile Section - stagger animation */
+.page-section.aos-fade-up .mv-head-m[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .mv-head-m[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Testimonials Section Child Elements */
+.page-section.aos-fade-up .t-title[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.page-section.aos-animate .t-title[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .t-slider[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.page-section.aos-animate .t-slider[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Testimonial slide elements - images and cards */
+.page-section.aos-fade-up .t-photo[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .t-photo[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .t-card[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .t-card[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FAQ Section Child Elements */
+.page-section.aos-fade-up .title-sec[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .title-sec[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Offerings Card Content - Child Elements (animate slightly after card) */
+.page-section.aos-fade-up .off-card[data-stagger-index] .off-sub-content {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.15s;
+}
+
+.page-section.aos-animate .off-card[data-stagger-index].stagger-animate .off-sub-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .off-card[data-stagger-index] .off-cta {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.2s;
+}
+
+.page-section.aos-animate .off-card[data-stagger-index].stagger-animate .off-cta {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Testimonial Child Elements (animate after card) */
+.page-section.aos-fade-up .t-card[data-stagger-index] .quote-image {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.2s;
+}
+
+.page-section.aos-animate .t-card[data-stagger-index].stagger-animate .quote-image {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .t-card[data-stagger-index] .t-author {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.25s;
+}
+
+.page-section.aos-animate .t-card[data-stagger-index].stagger-animate .t-author {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero Section Alert Child Elements (animate after alert) */
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .dates {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-delay: 0.1s;
+}
+
+.page-section.aos-animate .hc-alert[data-stagger-index].stagger-animate .dates {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .timing p {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-section.aos-animate .hc-alert[data-stagger-index].stagger-animate .timing p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger individual timing items */
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .timing p:nth-child(1) {
+    transition-delay: 0.15s;
+}
+
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .timing p:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .timing p:nth-child(3) {
+    transition-delay: 0.25s;
+}
+
+.page-section.aos-fade-up .hc-alert[data-stagger-index] .timing p:nth-child(n+4) {
+    transition-delay: 0.3s;
+}
+
+/* 
+
+.page-section.aos-fade-up .title-sec[data-stagger-index] {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.page-section.aos-animate .title-sec[data-stagger-index].stagger-animate {
+    opacity: 1;
+    transform: translateY(0);
+} */

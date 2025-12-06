@@ -529,19 +529,19 @@ export default function Blog_Detail() {
                                             <div key={`related-${post.id || post.slug || index}`} className="side-card aos-fade-up">
                                                 {postImage && (
                                                     <div className="blog-img-wrapper">
-                                                        <img
-                                                            src={postImage.url}
-                                                            alt={postImage.alt || postTitle || ""}
-                                                            className="blog-img"
-                                                        />
+                                                    <img
+                                                        src={postImage.url}
+                                                        alt={postImage.alt || postTitle || ""}
+                                                        className="blog-img"
+                                                    />
                                                     </div>
                                                 )}
                                                 {postTitle && (
                                                     <p className="side-title" dangerouslySetInnerHTML={{ __html: postTitle }} />
                                                 )}
-                                                <Link to={`/blog/${postSlug}`} className="read-more">
-                                                    READ MORE <img src={sidearrowupIcon} alt="" />
-                                                </Link>
+                                                    <Link to={`/blog/${postSlug}`} className="read-more">
+                                                        READ MORE <img src={sidearrowupIcon} alt="" />
+                                                    </Link>
                                             </div>
                                         );
                                     })}

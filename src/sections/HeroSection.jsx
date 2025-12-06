@@ -60,15 +60,15 @@ const HeroSection = ({ fields }) => {
             <div className="canvas">
                 <div className="hero-inner" style={sectionStyle}>
                     <div className="hero-inner-inner">
-                        <aside className="hours-card" aria-labelledby="hoursTitle">
+                        <aside className="hours-card" aria-labelledby="hoursTitle" data-stagger-index="0">
 
-                            <div className="hours-title">
+                            <div className="hours-title" data-stagger-index="1">
                                 {hoursTitle && <h2 id="hoursTitle">{hoursTitle}</h2>}
                                 {hoursSubtitle && <p className="hc-sub">{hoursSubtitle}</p>}
                             </div>
 
                             {(alertDates || alertTiming.length) && (
-                                <div className="hc-alert">
+                                <div className="hc-alert" data-stagger-index="2">
                                     {alertTiming.length > 0 && (
                                         <div className="dates">
                                             <p>
@@ -125,6 +125,7 @@ const HeroSection = ({ fields }) => {
                                                 key={`${item.title || "item"}-${index}`}
                                                 href={link}
                                                 className="hc-link-wrapper"
+                                                data-stagger-index={3 + index}
                                             >
                                                 <li>
                                                     <div className="icon">

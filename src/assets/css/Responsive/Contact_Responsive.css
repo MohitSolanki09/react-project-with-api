@@ -416,8 +416,15 @@
         font-weight: 600;
     }
 
+    .event-image {
+        height: 262px;
+        width: 320px;
+    }
+
     .event-image img {
-        min-height: 262px;
+        /* min-height: 262px; */
+        height: 100%;
+        width: 100%;
         /* margin-top: 40px; */
     }
 
@@ -463,7 +470,7 @@
     .enquiry_inner {
         background-image: url("../../images/Event/event_sec3_img_mobile.png");
         background-size: cover;
-        border-radius: 16px;
+        border-radius: 18px;
     }
 
     .enquiry-content {
@@ -556,5 +563,3 @@
         gap: 32px;
     }
 }
-
-

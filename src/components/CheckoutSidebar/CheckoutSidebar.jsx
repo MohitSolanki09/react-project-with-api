@@ -100,4 +100,3 @@ const CheckoutSidebar = ({ isOpen, onClose, iframeKey, iframeUrl }) => {
 };
 
 export default CheckoutSidebar;
-

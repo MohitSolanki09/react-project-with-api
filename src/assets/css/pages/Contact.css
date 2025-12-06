@@ -42,9 +42,6 @@ a {
 
 /* EVENT PAGE */
 
-.event_hero {
-    margin: 20px 0;
-}
 
 .event_hero_image {
     width: 100%;
@@ -94,24 +91,6 @@ h2 {
 
 
 /* SECTION 2 */
-
-.event-sec {
-    padding: 108px 0 30px;
-}
-
-.event-wrapper {
-    max-width: 1200px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 90px;
-    margin: 0 auto;
-    position: relative;
-    padding-bottom: 70px;
-}
-
-.event-content h2 {
-    margin-bottom: 15px;
-}
 
 .event-text {
     font-size: 18px;
@@ -283,22 +262,6 @@ h2 {
     margin-bottom: 30px;
 }
 
-.cta-btn {
-    background: #fff;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 50px;
-    cursor: pointer;
-    font-size: 15px;
-    gap: 6px;
-    font-weight: 600;
-    max-width: 165px;
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    align-items: center;
-    color: #000000;
-}
 
 /* EVENT PAGE OVER */
 

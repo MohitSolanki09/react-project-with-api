@@ -251,7 +251,7 @@ const TimelineSection = ({ fields, sectionId }) => {
             // Find which static dot is closest to current progress dot position
             let closestIndex = 0;
             let minDist = Infinity;
-            
+
             dots.forEach((dot, i) => {
                 const lineRect = line.getBoundingClientRect();
                 const dotRect = dot.getBoundingClientRect();

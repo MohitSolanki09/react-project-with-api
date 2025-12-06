@@ -3,12 +3,15 @@
     background: #FFFFFF;
 }
 
+.kbyg-hero-inner {
+    padding: 20px 0;
+}
+
 /* Top blue bar */
 .kbyg-hero {
     background: #0b3f5a;
     padding: 113px 0;
     border-radius: 32px;
-    margin: 20px 0;
 }
 
 .kbyg-hero h2 {
@@ -199,12 +202,6 @@ details[open] .know_faq-item_content p {
     opacity: 0.7;
     margin: 0;
 }
-
-
-
-
-
-
 
 
 

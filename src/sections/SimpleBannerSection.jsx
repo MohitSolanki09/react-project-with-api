@@ -18,8 +18,11 @@ const SimpleBannerSection = ({ fields }) => {
     const { title } = sanitizedData;
 
     return (
-        <div className="kbyg-hero">
-            <h2>{title}</h2>
+
+        <div className="kbyg-hero-inner">
+            <div className="kbyg-hero">
+                <h2>{title}</h2>
+            </div>
         </div>
     );
 };

@@ -32,7 +32,7 @@ const AudioTourHeroSection = ({ fields }) => {
     if (!heading && !description && !stats.length) return null;
 
     return (
-        <section className="audio_tour_hero aos-fade-up aos-hero">
+        <section className="audio_tour_hero">
             <div className="canvas" id="audio-tour-canvas">
                 {/* Hero Image + Overlay */}
                 <div className="audio_tour_hero_image" style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : undefined}>

@@ -8,7 +8,7 @@ import PageSections from "../sections/PageSections";
 
 const HOME_SLUG = "home-page";
 
-// AOS (Animate On Scroll) hook
+// Enhanced AOS (Animate On Scroll) hook with stagger support - CareKernel style
 const useAOS = (sections, loading) => {
     useEffect(() => {
         if (!sections || sections.length === 0 || loading) return;
@@ -18,17 +18,29 @@ const useAOS = (sections, loading) => {
 
         const timer = setTimeout(() => {
             const observerOptions = {
-                threshold: 0.1,
-                rootMargin: '0px 0px -80px 0px'
+                threshold: 0.15,
+                rootMargin: '0px 0px -100px 0px'
             };
 
             observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     requestAnimationFrame(() => {
                         if (entry.isIntersecting) {
-                            if (!entry.target.classList.contains('aos-animate')) {
-                                entry.target.classList.add('aos-animate');
+                            const section = entry.target;
+                            
+                            // Animate the section itself
+                            if (!section.classList.contains('aos-animate')) {
+                                section.classList.add('aos-animate');
                             }
+
+                            // Trigger stagger animation for all child elements in this section
+                            const staggerElements = section.querySelectorAll('[data-stagger-index]');
+                            staggerElements.forEach((el, idx) => {
+                                // Add small delay to ensure parent animation starts first
+                                setTimeout(() => {
+                                    el.classList.add('stagger-animate');
+                                }, idx * 10);
+                            });
                         }
                     });
                 });
@@ -38,11 +50,27 @@ const useAOS = (sections, loading) => {
             const sectionsToObserve = document.querySelectorAll('.aos-fade-up');
             sectionsToObserve.forEach((element) => {
                 if (!element.classList.contains('aos-animate')) {
-                    observer.observe(element);
-                    observedElements.push(element);
+                    // Check if section is already in view on page load
+                    const rect = element.getBoundingClientRect();
+                    const isInView = rect.top < window.innerHeight * 0.8 && rect.bottom > 0;
+                    
+                    if (isInView) {
+                        // Section is already visible, trigger animation immediately
+                        element.classList.add('aos-animate');
+                        const staggerElements = element.querySelectorAll('[data-stagger-index]');
+                        staggerElements.forEach((el, idx) => {
+                            setTimeout(() => {
+                                el.classList.add('stagger-animate');
+                            }, idx * 10);
+                        });
+                    } else {
+                        // Section not in view, observe it
+                        observer.observe(element);
+                        observedElements.push(element);
+                    }
                 }
             });
-        }, 50);
+        }, 100);
 
         return () => {
             clearTimeout(timer);

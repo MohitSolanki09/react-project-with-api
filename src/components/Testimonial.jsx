@@ -409,24 +409,24 @@ export default function Testimonial({ data }) {
             <div className="canvas">
                 <div className="t-wrap">
 
-                    <div className="t-title">
+                    <div className="t-title" data-stagger-index="0">
                         <span className="t-eyebrow">{data.eyebrow}</span>
                         <h2 className="t-h2">{data.title}</h2>
                     </div>
 
-                    <div className="t-slider">
+                    <div className="t-slider" data-stagger-index="1">
 
                         {slides.map((item, index) => (
                             <div className="t-slide" key={index}>
                                 <div className="t-row">
 
                                     {/* IMAGE */}
-                                    <div className="t-photo">
+                                    <div className="t-photo" data-stagger-index={index * 2 + 2}>
                                         <img src={item.image?.url} alt="Visitor" />
                                     </div>
 
                                     {/* TEXT */}
-                                    <article className="t-card">
+                                    <article className="t-card" data-stagger-index={index * 2 + 3}>
                                         <p className="t-quote">{item.quote}</p>
 
                                         <div className="quote-image">

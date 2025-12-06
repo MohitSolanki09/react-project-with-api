@@ -80,8 +80,8 @@ a {
 .info-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 40px 44px;
-    max-width: 1014px;
+    gap: 40px 230px;
+    max-width: 1200px;
     margin: 0 auto;
 
 }
@@ -94,7 +94,7 @@ a {
 .info-box-sub {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 .info-box img {

@@ -394,7 +394,7 @@ h2 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 24px;
+    margin-top: 20.8px;
     gap: 27px;
 }
 
@@ -482,6 +482,12 @@ h2 {
 
 .audio-progress-knob:hover {
     transform: translate(-50%, -50%) scale(1.2);
+}
+
+/* Disable transitions during dragging for smoother interaction */
+.audio-progress-track.dragging .audio-progress-fill,
+.audio-progress-track.dragging .audio-progress-knob {
+    transition: none;
 }
 
 /* Time pill */
